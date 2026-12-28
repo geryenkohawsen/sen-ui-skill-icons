@@ -30,7 +30,7 @@ Dark is the default variant (`{slug}.svg`). The light variant is `{slug}-light.s
    printf '{slug}\nF4F2ED\n' | npm run icon:add   # light
    ```
 
-   If the symbol is hard to see on one background, recolor it in `public/work/{slug}.svg` before that run, within the brand's rules. A logo with its own brand background, such as Docker, uses that color and needs no light variant. For a `-color` variant, choose a symbol color based on its contrast against the brand background. The command will not overwrite a preview, so move the old one aside to regenerate it.
+   If the symbol is hard to see on one background, recolor it in `public/work/{slug}.svg` before that run, within the brand's rules. A logo with its own brand background, such as Docker, uses that color and needs no light variant. For a `-color` variant, use a white symbol by default. If white is hard to see at 48 px, choose a contrasting symbol color. The command will not overwrite a preview, so move the old one aside to regenerate it.
 5. **Look at each preview** in `public/review/` as a rendered image. It is ready when the logo is complete, centered, and clear at 48px.
 6. **Publish the files.** Copy the previews to `public/icons/{slug}.svg`, `public/icons/{slug}-light.svg`, and (if created) `public/icons/{slug}-color.svg`.
 7. **Register it.** Add `{ slug, name, hasLight: true, hasColor: true, aliases }` to the best-fitting category in `src/icons.ts`. Omit `hasLight` without a light variant, `hasColor` without a color variant, and `aliases` unless people search by another name.
