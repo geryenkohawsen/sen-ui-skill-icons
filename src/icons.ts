@@ -82,6 +82,7 @@ const catalog: Record<string, readonly Omit<Icon, 'category'>[]> = {
     { slug: "laravel", name: "Laravel", hasLight: true },
     { slug: "less", name: "Less", hasLight: true },
     { slug: "lit", name: "Lit", hasLight: true },
+    { slug: "livewire", name: "Livewire", hasLight: true, aliases: ["laravel livewire"] },
     { slug: "magento", name: "Magento", hasLight: true, hasColor: true, aliases: ["magento 2", "magento open source"] },
     { slug: "materialui", name: "Material UI", hasLight: true, hasColor: true, aliases: ["mui"] },
     { slug: "nestjs", name: "NestJS", hasLight: true, aliases: ["nest"] },
