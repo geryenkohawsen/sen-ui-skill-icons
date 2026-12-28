@@ -8,6 +8,7 @@ Third-party logos and trademarks belong to their respective owners. Check each b
 
 ## Individual icon credits
 
+- **AutoCAD** (`autocad`, `autocad-light`): Updated using the supplied AutoCAD SVG. The badges preserve its paths and colors and add dark and light backgrounds.
 - **Azure** (`azure`, `azure-light`): Microsoft Azure mark. See [Microsoft’s brand guidelines](https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks).
 - **BSD** (`bsd`, `bsd-light`): BSD Daemon, copyright Marshall Kirk McKusick. See the [FreeBSD copyright and permission information](https://www.freebsd.org/copyright/daemon/).
 - **Celery** (`celery`, `celery-light`): Adapted from the [Celery logo by Ty Wilkins](https://commons.wikimedia.org/wiki/File:Celery_logo.png). These variants trace the original PNG as SVG and add dark and light badge backgrounds. The original artwork and these adaptations are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
@@ -15,8 +16,8 @@ Third-party logos and trademarks belong to their respective owners. Check each b
 - **Claude** (`claude`, `claude-light`, `claude-color`): Claude symbol from supplied `claude.svg`. Claude and the Claude logo belong to Anthropic.
 - **Codeberg** (`codeberg`, `codeberg-light`): Codeberg logo (`codeberg.org`) by Robert Martinez, published by Codeberg e.V. under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Codeberg and the Codeberg Logo are trademarks of Codeberg e.V.
 - **Codex** (`codex`, `codex-light`, `codex-color`): Codex logo from supplied `codex.svg`. Codex name and logo belong to OpenAI.
-- **Debian** (`debian`, `debian-light`): Adapted from the [Debian Open Use Logo](https://www.debian.org/logos/), © 1999 Software in the Public Interest, Inc. The source offers [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) or LGPL 3.0 or later. The badge versions change the color treatment and add a background.
-- **Discord** (`discord`, `discord-light`): Discord mark from supplied `discord.svg`. Discord and the Discord logo are trademarks of Discord Inc.
+- **Debian** (`debian`, `debian-light`, `debian-color`): Adapted from the [Debian Open Use Logo](https://www.debian.org/logos/), © 1999 Software in the Public Interest, Inc. The source offers [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) or LGPL 3.0 or later. The badge versions change the color treatment and add a background.
+- **Discord** (`discord`, `discord-light`, `discord-color`): Discord mark from supplied `discord.svg`. Discord and the Discord logo are trademarks of Discord Inc.
 - **discord.py** (`discordpy`, `discordpy-light`): discord.py logo from supplied `discord-py.svg` ([discordpy.readthedocs.io](https://discordpy.readthedocs.io/)). discord.py name and logo belong to their respective owners.
 - **Drupal** (`drupal`, `drupal-light`, `drupal-color`): Drupal drop logo from supplied `Drupal Drop_Blue.svg`, with a white treatment for the color variant. Drupal is a registered trademark of Dries Buytaert.
 - **Facebook** (`facebook`, `facebook-light`, `facebook-color`): Circular logo from supplied `2023_Facebook_icon.svg`, including the inverse treatment shown in the [Facebook brand guidelines](https://www.meta.com/en-gb/brand/resources/facebook/logo/). The Facebook logo is a trademark of Meta.
@@ -40,6 +41,7 @@ Third-party logos and trademarks belong to their respective owners. Check each b
 - **Linear** (`linear`, `linear-light`): Linear symbol from supplied `Linear_Symbol_0.svg`. Linear and the Linear logo are trademarks of Linear Orbit, Inc.
 - **Linux** (`linux`, `linux-light`): [Flat Color Icons Linux artwork](https://github.com/icons8/flat-color-icons/blob/master/svg/linux.svg) by Icons8, scaled and placed on badge backgrounds. Icons8 offers the set under [MIT or the Good Boy License](https://github.com/icons8/flat-color-icons/blob/master/LICENSE.md). The original Tux character is by [Larry Ewing](https://www.landley.net/history/mirror/linux/tux.html), created with GIMP.
 - **Magento** (`magento`, `magento-light`, `magento-color`): Magento Open Source mark from supplied `magento.svg`. The [Magento Open Source logo](https://experienceleague.adobe.com/docs/authoring-guide/assets/adobe_experience_cloud_guidelines.pdf?lang=en#page=46) is a trademark of Adobe.
+- **Mastodon** (`mastodon-color`): [Official white Mastodon mark](https://joinmastodon.org/logos/logo-white.svg) on its brand purple. See the [Mastodon brand assets](https://joinmastodon.org/branding).
 - **Microsoft SQL Server** (`sqlserver`, `sqlserver-light`): Badge artwork from supplied `sql-server.svg`. See [Microsoft’s Azure architecture icon terms](https://learn.microsoft.com/en-us/azure/architecture/icons/) and [Microsoft’s trademark guidelines](https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks).
 - **n8n** (`n8n`, `n8n-light`, `n8n-color`): Symbol from supplied `n8n-symbol-white.svg` and `n8n-symbol-accent.svg`. The dark and light badges use the pink mark. The pink badge uses the Core Black mark treatment. See the [n8n brand guidelines](https://guidelines.n8n.design/logo).
 - **Neovim** (`neovim`, `neovim-light`): [Neovim logo](https://store.neovim.io/en-aud/products/neovim-sticker-logo-only) by Jason Long, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The variants place the mark on badge backgrounds.
@@ -58,7 +60,7 @@ Third-party logos and trademarks belong to their respective owners. Check each b
 - **RustRover** (`rustrover`, `rustrover-light`): RustRover product logo supplied by the user. RustRover and the RustRover logo belong to JetBrains.
 - **Sass** (`sass`): [Sass artwork](https://sass-lang.com/styleguide/brand/) adapted as a badge. The source publishes the artwork under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) and provides separate color and usage guidance.
 - **shadcn/ui** (`shadcn`, `shadcn-light`): shadcn/ui logo from supplied `shadcn-ui-seeklogo.svg` ([ui.shadcn.com](https://ui.shadcn.com/)). shadcn/ui name and logo belong to their respective owners.
-- **Slint** (`slint`, `slint-light`): Slint logo from supplied `slint.svg` ([slint.dev](https://slint.dev/)), published by SixtyFPS GmbH under [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/). Slint name and logo belong to SixtyFPS GmbH.
+- **Slint** (`slint`, `slint-light`, `slint-color`): Slint logo from supplied `slint.svg` ([slint.dev](https://slint.dev/)), published by SixtyFPS GmbH under [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/). Slint name and logo belong to SixtyFPS GmbH.
 - **Solidity** (`solidity`): [Solidity logo](https://docs.soliditylang.org/en/latest/brand-guide.html) by the Solidity project, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adapted as a badge.
 - **Sourcetree** (`sourcetree`, `sourcetree-light`, `sourcetree-color`): Mark from supplied `sourcetree.svg`, matching the [Simple Icons Sourcetree path](https://github.com/simple-icons/simple-icons/blob/develop/icons/sourcetree.svg). The brand-color badge uses a white recolor on blue. Sourcetree is an Atlassian trademark. See [Atlassian’s trademark guidelines](https://www.atlassian.com/legal/trademark).
 - **SVG** (`svg`, `svg-light`): [W3C SVG Logo](https://www.w3.org/2009/08/svg-logos.html), based on a design by Harvey Rayner, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The variants place the artwork on badge backgrounds.
@@ -69,7 +71,7 @@ Third-party logos and trademarks belong to their respective owners. Check each b
 - **V** (`v`, `v-light`): [V language logo](https://github.com/vlang/v-logo) by Don Alfons Nisnoni, adapted as badges. See the [MIT notice below](#v-logo-license).
 - **Vue.js** (`vuejs`): [Vue.js artwork](https://github.com/vuejs/art) adapted as a badge. The artwork is published under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) with additional conditions described by the project.
 - **Yarn** (`yarn`, `yarn-light`): [Yarn project kitten artwork](https://github.com/yarnpkg/assets), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adapted as badge variants.
-- **Zig** (`zig`, `zig-light`): [Zig Project logomark](https://github.com/ziglang/logo), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), adapted as badge variants.
+- **Zig** (`zig`, `zig-light`, `zig-color`): [Zig Project logomark](https://github.com/ziglang/logo), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), adapted as badge variants.
 
 ## Project Jupyter license
 
