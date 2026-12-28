@@ -198,6 +198,7 @@ const catalog: Record<string, readonly Omit<Icon, 'category'>[]> = {
     { slug: "idea", name: "IntelliJ IDEA", hasLight: true },
     { slug: "jenkins", name: "Jenkins", hasLight: true },
     { slug: "jest", name: "Jest" },
+    { slug: "jira", name: "Jira", hasLight: true, hasColor: true },
     { slug: "keepassxc", name: "KeePassXC", hasLight: true, aliases: ["keepass"] },
     { slug: "latex", name: "LaTeX", hasLight: true },
     { slug: "linear", name: "Linear", hasLight: true },
