@@ -10,6 +10,7 @@ Third-party logos and trademarks belong to their respective owners. Check each b
 
 - **Azure** (`azure`, `azure-light`): Microsoft Azure mark. See [Microsoft’s brand guidelines](https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks).
 - **BSD** (`bsd`, `bsd-light`): BSD Daemon, copyright Marshall Kirk McKusick. See the [FreeBSD copyright and permission information](https://www.freebsd.org/copyright/daemon/).
+- **Celery** (`celery`, `celery-light`): Adapted from the [Celery logo by Ty Wilkins](https://commons.wikimedia.org/wiki/File:Celery_logo.png). These variants trace the original PNG as SVG and add dark and light badge backgrounds. The original artwork and these adaptations are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - **ChatGPT** (`chatgpt`, `chatgpt-light`): ChatGPT/OpenAI mark from supplied `ChatGPT.svg`. ChatGPT and OpenAI names and logos belong to OpenAI.
 - **Claude** (`claude`, `claude-light`, `claude-color`): Claude symbol from supplied `claude.svg`. Claude and the Claude logo belong to Anthropic.
 - **Codeberg** (`codeberg`, `codeberg-light`): Codeberg logo (`codeberg.org`) by Robert Martinez, published by Codeberg e.V. under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Codeberg and the Codeberg Logo are trademarks of Codeberg e.V.
