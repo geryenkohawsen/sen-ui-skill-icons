@@ -263,6 +263,7 @@ const catalog: Record<string, readonly Omit<Icon, 'category'>[]> = {
     { slug: "blender", name: "Blender", hasLight: true },
     { slug: "figma", name: "Figma", hasLight: true },
     { slug: "fusion360", name: "Fusion 360", hasLight: true, aliases: ["autodesk fusion 360", "fusion", "autodesk fusion"] },
+    { slug: "ibispaint", name: "ibisPaint X", hasColor: true, aliases: ["ibis paint"] },
     { slug: "illustrator", name: "Adobe Illustrator", aliases: ["ai"] },
     { slug: "photoshop", name: "Adobe Photoshop", aliases: ["ps"] },
     { slug: "premiere", name: "Adobe Premiere Pro", aliases: ["pr"] },
