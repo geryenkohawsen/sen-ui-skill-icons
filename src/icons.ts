@@ -99,6 +99,7 @@ const catalog: Record<string, readonly Omit<Icon, 'category'>[]> = {
     { slug: "sass", name: "Sass", aliases: ["scss"] },
     { slug: "sequelize", name: "Sequelize", hasLight: true },
     { slug: "shadcn", name: "shadcn/ui", hasLight: true, aliases: ["shadcnui"] },
+    { slug: "slint", name: "Slint", hasLight: true, aliases: ["slint ui"] },
     { slug: "solidjs", name: "SolidJS", hasLight: true },
     { slug: "spring", name: "Spring", hasLight: true },
     { slug: "styledcomponents", name: "styled-components" },

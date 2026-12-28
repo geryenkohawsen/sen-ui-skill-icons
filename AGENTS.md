@@ -1,10 +1,56 @@
 # Skill Icons
 
-- Use React, TypeScript, Vite 8, Tailwind CSS 4, and Oxlint. Prefer semantic HTML, native browser features, and existing dependencies.
-- Keep hosting on Cloudflare Workers Static Assets and target $0/month. Build everything to `dist/`. Keep the project free of runtime Worker code, SSR, backends, databases, object storage, and dynamic image generation.
-- Store self-contained SVGs in `public/icons/{slug}.svg` and serve them as individual images at `/icons/{slug}.svg`. Use lowercase kebab-case slugs and preserve published URLs. Keep SVGs free of scripts and external references.
-- Record the source, license, attribution, and applicable trademark terms for third-party logos before adding them. The application code license covers application code.
-- Generate icon landing pages as HTML during the production build, with unique titles and descriptions. Preserve real 404s and keep SVG URLs independent of page routes. Use root-relative paths for site assets and defer canonical URLs until the public domain is chosen.
-- Check current Cloudflare documentation before changing routing, caching, or deployment settings. Use GitHub integration for automatic builds once deployment is approved.
-- Before handing off changes, run `npm run lint` and `npm run build`. When asset paths change, verify them against the built output served by local Wrangler.
-- Get the user's approval before deploying to Cloudflare or pushing to GitHub.
+Sen UI's Skill Icons: a static SVG icon library at https://skill.sen-ui.com. The landing page is `index.html` (plain HTML, no JavaScript). The gallery at `/icons/` is `icons/index.html` plus the React app in `src/`.
+
+## Guardrails
+
+- **Published URLs are permanent.** People embed `/icons/{slug}.svg` in READMEs, on both `skill.sen-ui.com` and the older `dev-skill-icons.geryenkohawsen.workers.dev`. Keep every existing slug, the Worker name in `wrangler.jsonc`, and `workers_dev: true`.
+- **Pushing to `main` deploys to production.** Get the user's approval before each push or deploy.
+- **Stay static and $0/month** on Cloudflare Workers Static Assets: everything is built to `dist/`, with no Worker code, SSR, backend, database, object storage, or dynamic image generation.
+- Check current Cloudflare documentation before changing routing, caching, or deployment settings.
+
+## Conventions
+
+- Prefer semantic HTML, native browser features, and existing dependencies.
+- The title is "Skill Icons". In descriptions and page titles, use "Sen UI's Skill Icons". Write the brand as "Sen UI".
+- Use root-relative paths for site assets. Unknown URLs return a real 404.
+- If you add pages for individual icons, generate them as HTML at build time with unique titles and descriptions, and keep the SVG URLs unchanged.
+
+## Add an icon
+
+Dark is the default variant (`{slug}.svg`). The light variant is `{slug}-light.svg`.
+
+1. **Source the logo.** Get the official vector and note where it came from, its license, and its trademark owner. Leave any of these you cannot confirm out of the credit and tell the user.
+2. **Pick the slug.** Use lowercase letters and digits only, such as `discordpy` or `thunderclient`. `-light` is the only suffix. Search `src/icons.ts` first, including `aliases`, in case the icon exists.
+3. **Prepare the symbol.** Save the logo without its background as `public/work/{slug}.svg`. The README section "Preview a logo" lists what the SVG may contain.
+4. **Generate each variant.** The command prompts for a filename and a background, so pipe both in:
+
+   ```sh
+   printf '{slug}\n242938\n' | npm run icon:add   # dark
+   printf '{slug}\nF4F2ED\n' | npm run icon:add   # light
+   ```
+
+   If the symbol is hard to see on one background, recolor it in `public/work/{slug}.svg` before that run, within the brand's rules. A logo with its own brand background, such as Docker, uses that color and needs no light variant. The command will not overwrite a preview, so move the old one aside to regenerate it.
+5. **Look at each preview** in `public/review/` as a rendered image. It is ready when the logo is complete, centered, and clear at 48px.
+6. **Publish the files.** Copy the previews to `public/icons/{slug}.svg` and `public/icons/{slug}-light.svg`.
+7. **Register it.** Add `{ slug, name, hasLight: true, aliases }` to the best-fitting category in `src/icons.ts`. Omit `hasLight` without a light variant, and `aliases` unless people search by another name.
+8. **Credit it.** Add an entry to the README's "Attribution" list, in alphabetical order, with the details from step 1.
+9. **Check that files and catalog match.** Both lists must be empty:
+
+   ```sh
+   node --input-type=module -e "
+   import { readdirSync } from 'node:fs'
+   import { icons } from './src/icons.ts'
+   const listed = icons.flatMap((i) => [i.slug + '.svg', ...(i.hasLight ? [i.slug + '-light.svg'] : [])])
+   const files = readdirSync('public/icons')
+   console.log('missing files:', listed.filter((f) => !files.includes(f)))
+   console.log('not in catalog:', files.filter((f) => !listed.includes(f)))"
+   ```
+
+`public/work/` and `public/review/` are local scratch folders. Stage icon files by name so these stay out of commits.
+
+## Before handing off
+
+- Run `npm run lint` and `npm run build`.
+- If paths, routing, or assets changed, run `npx wrangler dev` and request the affected URLs, including one that should be a 404.
+- After an approved push, wait for the new build, then request the changed URLs on `https://skill.sen-ui.com`. A new file can return a 404 for a few seconds while the deploy spreads, so retry before investigating.

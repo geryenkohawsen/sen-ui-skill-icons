@@ -40,6 +40,7 @@ The gallery SVGs come from [Skill Icons by tandpfun](https://github.com/tandpfun
 - **REST API** (`restapi`, `restapi-light`): REST API icon from supplied `rest-api-icon.svg`.
 - **Retool** (`retool`, `retool-light`): Retool logo from supplied `retool-icon.svg`. Retool name and logo are trademarks of Retool, Inc.
 - **shadcn/ui** (`shadcn`, `shadcn-light`): shadcn/ui logo from supplied `shadcn-ui-seeklogo.svg` ([ui.shadcn.com](https://ui.shadcn.com/)). shadcn/ui name and logo belong to their respective owners.
+- **Slint** (`slint`, `slint-light`): Slint logo from supplied `slint.svg` ([slint.dev](https://slint.dev/)), published by SixtyFPS GmbH under [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/). Slint name and logo belong to SixtyFPS GmbH.
 - **Thunder Client** (`thunderclient`, `thunderclient-light`): Thunder Client logo from supplied `Thunder_Client_id6mVsgmYi_1.svg`. Thunder Client name and logo belong to their respective owners.
 
 ## Contribute
