@@ -18,7 +18,7 @@ Sen UI's Skill Icons: a static SVG icon library at https://skill.sen-ui.com. The
 
 ## Add an icon
 
-Dark is the default variant (`{slug}.svg`). The light variant is `{slug}-light.svg`. When a logo has its own brand color palette, add an optional third variant `{slug}-color.svg` using that palette as the background.
+Dark is the default variant (`{slug}.svg`). The light variant is `{slug}-light.svg`. For each new icon, check whether a brand color or gradient can serve as the badge background. Add a third variant (`{slug}-color.svg`) when a contrasting mark remains clear at 48 px.
 
 1. **Source the logo.** Get the official vector and note where it came from, its license, and its trademark owner. Leave any of these you cannot confirm out of the credit and tell the user.
 2. **Pick the slug.** Use lowercase letters and digits only, such as `discordpy` or `thunderclient`. `-light` and `-color` are the only suffixes. Search `src/icons.ts` first, including `aliases`, in case the icon exists.
@@ -30,7 +30,7 @@ Dark is the default variant (`{slug}.svg`). The light variant is `{slug}-light.s
    printf '{slug}\nF4F2ED\n' | npm run icon:add   # light
    ```
 
-   If the symbol is hard to see on one background, recolor it in `public/work/{slug}.svg` before that run, within the brand's rules. A logo with its own brand background, such as Docker, uses that color and needs no light variant. For a `-color` variant, use the brand color or gradient as the badge background with a contrasting symbol (usually `#FFFFFF`). The command will not overwrite a preview, so move the old one aside to regenerate it.
+   If the symbol is hard to see on one background, recolor it in `public/work/{slug}.svg` before that run, within the brand's rules. A logo with its own brand background, such as Docker, uses that color and needs no light variant. For a `-color` variant, choose a symbol color based on its contrast against the brand background. The command will not overwrite a preview, so move the old one aside to regenerate it.
 5. **Look at each preview** in `public/review/` as a rendered image. It is ready when the logo is complete, centered, and clear at 48px.
 6. **Publish the files.** Copy the previews to `public/icons/{slug}.svg`, `public/icons/{slug}-light.svg`, and (if created) `public/icons/{slug}-color.svg`.
 7. **Register it.** Add `{ slug, name, hasLight: true, hasColor: true, aliases }` to the best-fitting category in `src/icons.ts`. Omit `hasLight` without a light variant, `hasColor` without a color variant, and `aliases` unless people search by another name.
