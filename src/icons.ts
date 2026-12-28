@@ -28,6 +28,7 @@ const catalog: Record<string, readonly Omit<Icon, 'category'>[]> = {
     { slug: "julia", name: "Julia", hasLight: true },
     { slug: "kotlin", name: "Kotlin", hasLight: true },
     { slug: "lua", name: "Lua", hasLight: true },
+    { slug: "nasm", name: "NASM", hasLight: true, hasColor: true, aliases: ["netwide assembler"] },
     { slug: "nim", name: "Nim", hasLight: true, hasColor: true },
     { slug: "ocaml", name: "OCaml" },
     { slug: "perl", name: "Perl" },
