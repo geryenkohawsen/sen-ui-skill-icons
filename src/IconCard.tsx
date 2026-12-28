@@ -59,13 +59,19 @@ export function IconCard({ icon, onAction }: { icon: Icon; onAction: (message: s
     }
   }
 
+  const variants = [
+    ...(icon.hasLight ? [{ path: `/icons/${icon.slug}-light.svg`, label: `${icon.name} (light)` }] : []),
+    { path, label: icon.hasLight || icon.hasColor ? `${icon.name} (dark)` : icon.name },
+    ...(icon.hasColor ? [{ path: `/icons/${icon.slug}-color.svg`, label: `${icon.name} (color)` }] : []),
+  ]
+  const gridCols = variants.length === 3 ? 'grid-cols-3' : variants.length === 2 ? 'grid-cols-2' : 'grid-cols-1'
+
   return (
     <li className="min-w-0 overflow-hidden rounded-xl border border-line bg-white">
-      <div className={`grid divide-x divide-line border-b border-line ${icon.hasLight ? 'grid-cols-2' : 'grid-cols-1'}`}>
-        {icon.hasLight && (
-          <IconPreview path={`/icons/${icon.slug}-light.svg`} label={`${icon.name} (light)`} onCopy={copyUrl} />
-        )}
-        <IconPreview path={path} label={icon.hasLight ? `${icon.name} (dark)` : icon.name} onCopy={copyUrl} />
+      <div className={`grid divide-x divide-line border-b border-line ${gridCols}`}>
+        {variants.map((variant) => (
+          <IconPreview key={variant.path} path={variant.path} label={variant.label} onCopy={copyUrl} />
+        ))}
       </div>
 
       <div className="p-4">

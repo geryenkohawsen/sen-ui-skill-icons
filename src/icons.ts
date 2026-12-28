@@ -3,6 +3,7 @@ export type Icon = {
   name: string
   category: string
   hasLight?: true
+  hasColor?: true
   aliases?: readonly string[]
 }
 
@@ -139,8 +140,11 @@ const catalog: Record<string, readonly Omit<Icon, 'category'>[]> = {
   "Data and machine learning": [
     { slug: "anaconda", name: "Anaconda", hasLight: true },
     { slug: "cassandra", name: "Apache Cassandra", hasLight: true },
+    { slug: "chatgpt", name: "ChatGPT", hasLight: true, aliases: ["openai", "gpt"] },
+    { slug: "claude", name: "Claude", hasLight: true, hasColor: true, aliases: ["anthropic"] },
     { slug: "dynamodb", name: "DynamoDB", hasLight: true },
     { slug: "elasticsearch", name: "Elasticsearch", hasLight: true },
+    { slug: "gemini", name: "Google Gemini", hasLight: true, hasColor: true, aliases: ["gemini"] },
     { slug: "kafka", name: "Apache Kafka" },
     { slug: "matlab", name: "MATLAB", hasLight: true },
     { slug: "mongodb", name: "MongoDB", aliases: ["mongo"] },
@@ -168,6 +172,7 @@ const catalog: Record<string, readonly Omit<Icon, 'category'>[]> = {
     { slug: "cmake", name: "CMake", hasLight: true },
     { slug: "codeberg", name: "Codeberg", hasLight: true },
     { slug: "codepen", name: "CodePen", hasLight: true },
+    { slug: "codex", name: "Codex", hasLight: true, hasColor: true, aliases: ["openai codex"] },
     { slug: "cypress", name: "Cypress", hasLight: true },
     { slug: "deno", name: "Deno", hasLight: true },
     { slug: "eclipse", name: "Eclipse", hasLight: true },

@@ -18,11 +18,11 @@ Sen UI's Skill Icons: a static SVG icon library at https://skill.sen-ui.com. The
 
 ## Add an icon
 
-Dark is the default variant (`{slug}.svg`). The light variant is `{slug}-light.svg`.
+Dark is the default variant (`{slug}.svg`). The light variant is `{slug}-light.svg`. When a logo has its own brand color palette, add an optional third variant `{slug}-color.svg` using that palette as the background.
 
 1. **Source the logo.** Get the official vector and note where it came from, its license, and its trademark owner. Leave any of these you cannot confirm out of the credit and tell the user.
-2. **Pick the slug.** Use lowercase letters and digits only, such as `discordpy` or `thunderclient`. `-light` is the only suffix. Search `src/icons.ts` first, including `aliases`, in case the icon exists.
-3. **Prepare the symbol.** Save the logo without its background as `public/work/{slug}.svg`. The README section "Preview a logo" lists what the SVG may contain.
+2. **Pick the slug.** Use lowercase letters and digits only, such as `discordpy` or `thunderclient`. `-light` and `-color` are the only suffixes. Search `src/icons.ts` first, including `aliases`, in case the icon exists.
+3. **Prepare the symbol.** Save the logo without its background as `public/work/{slug}.svg`. Strip unneeded metadata (such as XML/DOCTYPE prologs, `<title>`, `role`, `class`, editor namespaces, and inline `style=` attributes) and use presentation attributes. Replace `<filter>` blurs with pure-vector gradients if needed. The README section "Preview a logo" lists what the SVG may contain.
 4. **Generate each variant.** The command prompts for a filename and a background, so pipe both in:
 
    ```sh
@@ -30,10 +30,10 @@ Dark is the default variant (`{slug}.svg`). The light variant is `{slug}-light.s
    printf '{slug}\nF4F2ED\n' | npm run icon:add   # light
    ```
 
-   If the symbol is hard to see on one background, recolor it in `public/work/{slug}.svg` before that run, within the brand's rules. A logo with its own brand background, such as Docker, uses that color and needs no light variant. The command will not overwrite a preview, so move the old one aside to regenerate it.
+   If the symbol is hard to see on one background, recolor it in `public/work/{slug}.svg` before that run, within the brand's rules. A logo with its own brand background, such as Docker, uses that color and needs no light variant. For a `-color` variant, use the brand color or gradient as the badge background with a contrasting symbol (usually `#FFFFFF`). The command will not overwrite a preview, so move the old one aside to regenerate it.
 5. **Look at each preview** in `public/review/` as a rendered image. It is ready when the logo is complete, centered, and clear at 48px.
-6. **Publish the files.** Copy the previews to `public/icons/{slug}.svg` and `public/icons/{slug}-light.svg`.
-7. **Register it.** Add `{ slug, name, hasLight: true, aliases }` to the best-fitting category in `src/icons.ts`. Omit `hasLight` without a light variant, and `aliases` unless people search by another name.
+6. **Publish the files.** Copy the previews to `public/icons/{slug}.svg`, `public/icons/{slug}-light.svg`, and (if created) `public/icons/{slug}-color.svg`.
+7. **Register it.** Add `{ slug, name, hasLight: true, hasColor: true, aliases }` to the best-fitting category in `src/icons.ts`. Omit `hasLight` without a light variant, `hasColor` without a color variant, and `aliases` unless people search by another name.
 8. **Credit it.** Add an entry to the README's "Attribution" list, in alphabetical order, with the details from step 1.
 9. **Check that files and catalog match.** Both lists must be empty:
 
@@ -41,7 +41,11 @@ Dark is the default variant (`{slug}.svg`). The light variant is `{slug}-light.s
    node --input-type=module -e "
    import { readdirSync } from 'node:fs'
    import { icons } from './src/icons.ts'
-   const listed = icons.flatMap((i) => [i.slug + '.svg', ...(i.hasLight ? [i.slug + '-light.svg'] : [])])
+   const listed = icons.flatMap((i) => [
+     i.slug + '.svg',
+     ...(i.hasLight ? [i.slug + '-light.svg'] : []),
+     ...(i.hasColor ? [i.slug + '-color.svg'] : []),
+   ])
    const files = readdirSync('public/icons')
    console.log('missing files:', listed.filter((f) => !files.includes(f)))
    console.log('not in catalog:', files.filter((f) => !listed.includes(f)))"
