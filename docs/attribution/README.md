@@ -2,35 +2,65 @@
 
 [Back to Skill Icons](../../README.md)
 
-Many icons in Sen UI’s Skill Icons come from [Skill Icons by tandpfun](https://github.com/tandpfun/skill-icons). See the upstream [MIT copyright and permission notice](../../public/skill-icons-license.txt).
+Sen UI’s Skill Icons imports badges from [Skill Icons by tandpfun](https://github.com/tandpfun/skill-icons/tree/7f7e691e71aec64e8354bf697835e009d1ad80f8/icons). See the upstream [MIT copyright and permission notice](../../public/skill-icons-license.txt). Individual marks can carry their own artwork licenses and brand terms.
 
 Third-party logos and trademarks belong to their respective owners. Check each brand’s terms for your intended use.
 
 ## Individual icon credits
 
+- **Azure** (`azure`, `azure-light`): Microsoft Azure mark. See [Microsoft’s brand guidelines](https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks).
+- **BSD** (`bsd`, `bsd-light`): BSD Daemon, copyright Marshall Kirk McKusick. See the [FreeBSD copyright and permission information](https://www.freebsd.org/copyright/daemon/).
 - **ChatGPT** (`chatgpt`, `chatgpt-light`): ChatGPT/OpenAI mark from supplied `ChatGPT.svg`. ChatGPT and OpenAI names and logos belong to OpenAI.
 - **Claude** (`claude`, `claude-light`, `claude-color`): Claude symbol from supplied `claude.svg`. Claude and the Claude logo belong to Anthropic.
 - **Codeberg** (`codeberg`, `codeberg-light`): Codeberg logo (`codeberg.org`) by Robert Martinez, published by Codeberg e.V. under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Codeberg and the Codeberg Logo are trademarks of Codeberg e.V.
 - **Codex** (`codex`, `codex-light`, `codex-color`): Codex logo from supplied `codex.svg`. Codex name and logo belong to OpenAI.
+- **Debian** (`debian`, `debian-light`): Adapted from the [Debian Open Use Logo](https://www.debian.org/logos/), © 1999 Software in the Public Interest, Inc. The source offers [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) or LGPL 3.0 or later. The badge versions change the color treatment and add a background.
 - **Discord** (`discord`, `discord-light`): Discord mark from supplied `discord.svg`. Discord and the Discord logo are trademarks of Discord Inc.
 - **discord.py** (`discordpy`, `discordpy-light`): discord.py logo from supplied `discord-py.svg` ([discordpy.readthedocs.io](https://discordpy.readthedocs.io/)). discord.py name and logo belong to their respective owners.
-- **Drupal** (`drupal`, `drupal-light`): Drupal drop logo from supplied `Drupal Drop_Blue.svg`. Drupal is a registered trademark of Dries Buytaert.
+- **Drupal** (`drupal`, `drupal-light`, `drupal-color`): Drupal drop logo from supplied `Drupal Drop_Blue.svg`, with a white treatment for the color variant. Drupal is a registered trademark of Dries Buytaert.
 - **Facebook** (`facebook`, `facebook-light`, `facebook-color`): Circular logo from supplied `2023_Facebook_icon.svg`, including the inverse treatment shown in the [Facebook brand guidelines](https://www.meta.com/en-gb/brand/resources/facebook/logo/). The Facebook logo is a trademark of Meta.
-- **Forgejo** (`forgejo`, `forgejo-light`): [Forgejo logo](https://codeberg.org/forgejo/meta/src/branch/readme/branding#logo) by [Caesar Schinas](https://caesarschinas.com/), licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Forgejo name and logo trademarks belong to their respective owners.
+- **Forgejo** (`forgejo`, `forgejo-light`): [Forgejo logo](https://codeberg.org/forgejo/meta/src/branch/readme/branding#logo) by [Caesar Schinas](https://caesarschinas.com/), licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The variants place the mark on dark and light badge backgrounds. Forgejo name and logo trademarks belong to their respective owners.
+- **Git** (`git`): [Git logo](https://git-scm.com/downloads/logos) by Jason Long, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The badge changes the color treatment and adds a background.
+- **GitHub** (`github`, `github-light`, and [the gallery’s standalone Invertocat](../../public/github.svg)): GitHub’s Invertocat is a trademark of GitHub, Inc. See the [GitHub Brand Toolkit](https://brand.github.com/foundations/logo).
+- **Go** (`golang`): [Go wordmark](https://go.dev/blog/go-brand) by the Go authors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) per the [Go FAQ](https://go.dev/doc/faq). The badge uses a white mark on blue. The Go logo is a [Google trademark](https://go.dev/brand).
 - **Google Gemini** (`gemini`, `gemini-light`, `gemini-color`): Google Gemini mark reconstructed as pure vector gradients from supplied `Google_Gemini.svg`. Google and Gemini names and logos belong to Google LLC.
+- **GraphQL** (`graphql`, `graphql-light`, `graphql-color`): GraphQL hexagraph adapted as a badge. The logo’s [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license is documented in the [GraphQL specification repository](https://github.com/graphql/graphql-spec/issues/398). See the [GraphQL Foundation’s brand guidelines](https://graphql.org/brand/).
+- **GTK** (`gtk`, `gtk-light`): [GTK logo](https://commons.wikimedia.org/wiki/File:GTK_logo.svg) by Andreas Nilsson, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The variants place the cube artwork on badge backgrounds.
+- **HTML5** (`html`): [HTML5 Logo by W3C](https://www.w3.org/html/logo/faq), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The badge uses the shield design without the wordmark on a rounded background.
 - **Invidious** (`invidious`, `invidious-light`): Invidious logo from supplied `Invidious-logo.svg` ([invidious.io](https://invidious.io/)). Invidious name and logo belong to their respective owners.
+- **IPFS** (`ipfs`, `ipfs-light`): [IPFS logo artwork](https://github.com/ipfs-inactive/logo) adapted as badge variants, [CC BY-SA 3.0](https://github.com/ipfs-inactive/logo/blob/master/LICENSE).
+- **JavaScript** (`javascript`): Badge based on the [community JS logo](https://github.com/voodootikigod/logo.js) by Christopher Williams. See the [MIT notice below](#javascript-logo-license).
+- **Jenkins** (`jenkins`): Jenkins Project logo, originally designed by Frontside, adapted as a badge. The project’s [artwork page](https://www.jenkins.io/artwork/) requests attribution to [Jenkins](https://www.jenkins.io/) and publishes artwork under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 - **Jupyter** (`jupyter`, `jupyter-light`, `jupyter-color`): Supplied `Jupyter_logo.svg` served as the reference for the [official standalone marks](https://github.com/jupyter/design/tree/main/logos/Logo%20Mark) used here. See the [BSD 3-Clause notice below](#project-jupyter-license). The [Jupyter logos](https://jupyter.org/governance/trademarks.html) are trademarks of LF Charities.
 - **KeePassXC** (`keepassxc`, `keepassxc-light`): KeePassXC icon from supplied `KeePassXC.svg` ([keepassxc.org](https://keepassxc.org/)). KeePassXC name and logo belong to their respective owners.
+- **Kubernetes** (`kubernetes`): Kubernetes wheel mark, © Google, adapted as a badge. The [logo license](https://github.com/kubernetes/kubernetes/blob/master/logo/LICENSE) offers [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) or Apache 2.0.
 - **Linear** (`linear`, `linear-light`): Linear symbol from supplied `Linear_Symbol_0.svg`. Linear and the Linear logo are trademarks of Linear Orbit, Inc.
+- **Linux** (`linux`, `linux-light`): [Flat Color Icons Linux artwork](https://github.com/icons8/flat-color-icons/blob/master/svg/linux.svg) by Icons8, scaled and placed on badge backgrounds. Icons8 offers the set under [MIT or the Good Boy License](https://github.com/icons8/flat-color-icons/blob/master/LICENSE.md). The original Tux character is by [Larry Ewing](https://www.landley.net/history/mirror/linux/tux.html), created with GIMP.
 - **Magento** (`magento`, `magento-light`, `magento-color`): Magento Open Source mark from supplied `magento.svg`. The [Magento Open Source logo](https://experienceleague.adobe.com/docs/authoring-guide/assets/adobe_experience_cloud_guidelines.pdf?lang=en#page=46) is a trademark of Adobe.
+- **Neovim** (`neovim`, `neovim-light`): [Neovim logo](https://store.neovim.io/en-aud/products/neovim-sticker-logo-only) by Jason Long, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The variants place the mark on badge backgrounds.
 - **NumPy** (`numpy`, `numpy-light`, `numpy-color`): NumPy cube from supplied `numpy.svg`. See the [NumPy press kit](https://numpy.org/press-kit/) for the project’s logo assets.
+- **Nuxt** (`nuxtjs`, `nuxtjs-light`, `nuxtjs-color`): Nuxt mountain mark. See the [Nuxt Design Kit](https://nuxt.com/design-kit) and [Nuxt trademark information](https://github.com/nuxt/governance#branding-and-ownership).
 - **pandas** (`pandas`, `pandas-light`, `pandas-color`): Mark from supplied `Pandas_mark.svg`, with a white-accent treatment for dark backgrounds. See the [pandas brand guide](https://pandas.pydata.org/about/citing.html#brand-and-logo).
+- **PHP** (`php`, `php-light`): The badges use [Levi Morrison’s alternative PHP wordmark](https://www.php.net/download-logos.php), rendered in white and black.
 - **Quarto** (`quarto`, `quarto-light`, `quarto-color`): Mark from supplied `quarto.svg`, matching the [Simple Icons Quarto path](https://github.com/simple-icons/simple-icons/blob/develop/icons/quarto.svg). The [Quarto logo](https://quarto.org/trademark.html) is a trademark of Posit, PBC.
+- **R** (`r`, `r-light`): [R logo](https://www.r-project.org/logo/), © 2016 The R Foundation, adapted as badges. The source offers [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) or GPL 2.
+- **React** (`react`, `react-light`, `react-color`): React atom mark adapted as badges. The React project identifies the logo as [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) in its [logo licensing clarification](https://github.com/react/react/issues/12570#issuecomment-411130246).
 - **REST API** (`restapi`, `restapi-light`): REST API icon from supplied `rest-api-icon.svg`.
 - **Retool** (`retool`, `retool-light`): Retool logo from supplied `retool-icon.svg`. Retool name and logo are trademarks of Retool, Inc.
+- **Ruby** (`ruby`): [Ruby logo](https://www.ruby-lang.org/en/about/logo/), © 2006 Yukihiro Matsumoto, [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/). The badge adds a rounded background.
+- **Rust** (`rust`): Rust Foundation gear mark in white on a red badge. The [Rust artwork repository](https://github.com/rust-lang/rust-artwork/blob/main/logo/README.md) identifies the logo as CC BY, and the [black logo’s source record](https://commons.wikimedia.org/wiki/File:Rust_Logo.svg) specifies [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [Rust trademark policy](https://rust-lang.org/policies/media-guide/).
+- **Sass** (`sass`): [Sass artwork](https://sass-lang.com/styleguide/brand/) adapted as a badge. The source publishes the artwork under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) and provides separate color and usage guidance.
 - **shadcn/ui** (`shadcn`, `shadcn-light`): shadcn/ui logo from supplied `shadcn-ui-seeklogo.svg` ([ui.shadcn.com](https://ui.shadcn.com/)). shadcn/ui name and logo belong to their respective owners.
 - **Slint** (`slint`, `slint-light`): Slint logo from supplied `slint.svg` ([slint.dev](https://slint.dev/)), published by SixtyFPS GmbH under [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/). Slint name and logo belong to SixtyFPS GmbH.
+- **Solidity** (`solidity`): [Solidity logo](https://docs.soliditylang.org/en/latest/brand-guide.html) by the Solidity project, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adapted as a badge.
+- **SVG** (`svg`, `svg-light`): [W3C SVG Logo](https://www.w3.org/2009/08/svg-logos.html), based on a design by Harvey Rayner, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The variants place the artwork on badge backgrounds.
+- **Tailwind CSS** (`tailwindcss`, `tailwindcss-light`, `tailwindcss-color`): Tailwind CSS mark. See the [Tailwind Labs trademark usage agreement and brand assets](https://tailwindcss.com/brand).
+- **Tauri** (`tauri`, `tauri-light`): Tauri mark by Alve Larsson, Daniel Thompson-Yvetot, and Guillaume Chau, shown on badge backgrounds. The artwork and its CC BY-NC-ND terms are documented in [Tauri’s logo credits](https://github.com/tauri-apps/tauri/blob/dev/README.md#licenses).
 - **Thunder Client** (`thunderclient`, `thunderclient-light`): Thunder Client logo from supplied `Thunder_Client_id6mVsgmYi_1.svg`. Thunder Client name and logo belong to their respective owners.
+- **V** (`v`, `v-light`): [V language logo](https://github.com/vlang/v-logo) by Don Alfons Nisnoni, adapted as badges. See the [MIT notice below](#v-logo-license).
+- **Vue.js** (`vuejs`): [Vue.js artwork](https://github.com/vuejs/art) adapted as a badge. The artwork is published under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) with additional conditions described by the project.
+- **Yarn** (`yarn`, `yarn-light`): [Yarn project kitten artwork](https://github.com/yarnpkg/assets), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adapted as badge variants.
+- **Zig** (`zig`, `zig-light`): [Zig Project logomark](https://github.com/ziglang/logo), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), adapted as badge variants.
 
 ## Project Jupyter license
 
@@ -65,6 +95,68 @@ SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
 CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+```
+
+</details>
+
+## JavaScript logo license
+
+<details>
+<summary>MIT notice</summary>
+
+```text
+The MIT License (MIT)
+
+Copyright (c) 2011 Christopher Williams <chris@iterativedesigns.com>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+```
+
+</details>
+
+## V logo license
+
+<details>
+<summary>MIT notice</summary>
+
+```text
+MIT License
+
+Copyright (c) 2019 Don Alfons Nisnoni
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 ```
 
 </details>
