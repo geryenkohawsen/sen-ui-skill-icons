@@ -237,7 +237,7 @@ const catalog: Record<string, readonly Omit<Icon, 'category'>[]> = {
   ],
   "Operating systems and hardware": [
     { slug: "apple", name: "Apple", hasLight: true },
-    { slug: "arch", name: "Arch Linux", hasLight: true },
+    { slug: "arch", name: "Arch Linux", hasLight: true, hasColor: true },
     { slug: "arduino", name: "Arduino" },
     { slug: "bsd", name: "BSD", hasLight: true },
     { slug: "debian", name: "Debian", hasLight: true, hasColor: true },

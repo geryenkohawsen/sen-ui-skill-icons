@@ -8,6 +8,7 @@ Third-party logos and trademarks belong to their respective owners. Check each b
 
 ## Individual icon credits
 
+- **Arch Linux** (`arch`, `arch-light`, `arch-color`): Badge adaptations of the supplied Arch Linux symbol. The dark and light badges keep the source blue, and the brand-color badge uses a white treatment. The symbol is an Arch Linux trademark. See the [project artwork](https://archlinux.org/art/) and [trademark policy](https://terms.archlinux.org/docs/trademark-policy/).
 - **AutoCAD** (`autocad`, `autocad-light`): Updated using the supplied AutoCAD SVG. The badges preserve its paths and colors and add dark and light backgrounds.
 - **Azure** (`azure`, `azure-light`): Microsoft Azure mark. See [Microsoft’s brand guidelines](https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks).
 - **BSD** (`bsd`, `bsd-light`): BSD Daemon, copyright Marshall Kirk McKusick. See the [FreeBSD copyright and permission information](https://www.freebsd.org/copyright/daemon/).
