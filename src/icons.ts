@@ -224,6 +224,7 @@ const catalog: Record<string, readonly Omit<Icon, 'category'>[]> = {
     { slug: "sourcetree", name: "Sourcetree", hasLight: true, hasColor: true, aliases: ["source tree"] },
     { slug: "sublime", name: "Sublime Text", hasLight: true },
     { slug: "thunderclient", name: "Thunder Client", hasLight: true },
+    { slug: "uipath", name: "UiPath", hasLight: true, hasColor: true },
     { slug: "visualstudio", name: "Visual Studio", hasLight: true, aliases: ["vs"] },
     { slug: "vim", name: "Vim", hasLight: true },
     { slug: "vite", name: "Vite", hasLight: true },
