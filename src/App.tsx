@@ -85,8 +85,10 @@ function App() {
           <div className="absolute top-5 right-5 flex items-center gap-2 sm:right-8 lg:right-12">
             <a
               href="https://gery.jp/"
+              target="_blank"
+              rel="noopener"
               ref={homeMark}
-              aria-label="Gery’s website"
+              aria-label="Gery’s website (opens in a new tab)"
               className="g-mark grid size-11 place-items-center rounded-full text-ink"
             >
               <svg viewBox="40 40 200 220" className="size-6 overflow-visible" fill="none" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
