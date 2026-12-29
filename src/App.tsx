@@ -1,14 +1,21 @@
-import { useEffect, useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Button, Input, Label, Select } from './components/controls'
 import { bindHomeMark } from './home-mark'
 import { IconCard } from './IconCard'
 import { icons } from './icons'
 
 const categories = [...new Set(icons.map((icon) => icon.category))].sort()
+const batchSize = 48
+const searchableIcons = icons.map((icon) => ({
+  icon,
+  text: [icon.name, icon.slug, icon.category, ...(icon.aliases ?? [])].join(' ').toLowerCase(),
+}))
+const GalleryIconCard = memo(IconCard)
 
 function App() {
   const [query, setQuery] = useState(() => new URLSearchParams(window.location.search).get('q') ?? '')
   const [category, setCategory] = useState('')
+  const [visibleCount, setVisibleCount] = useState(batchSize)
   const [filtersHidden, setFiltersHidden] = useState(false)
   const [toast, setToast] = useState('')
   const homeMark = useRef<HTMLAnchorElement>(null)
@@ -16,18 +23,44 @@ function App() {
   const galleryHeading = useRef<HTMLHeadingElement>(null)
   const resultsSummary = useRef<HTMLParagraphElement>(null)
   const searchInput = useRef<HTMLInputElement>(null)
-  const terms = query.trim().toLowerCase().split(/\s+/)
-  const results = icons.filter((icon) => {
-    const searchable = [icon.name, icon.slug, icon.category, ...(icon.aliases ?? [])].join(' ').toLowerCase()
-    return (!category || category === icon.category) && terms.every((term) => searchable.includes(term))
-  })
+  const loadMore = useRef<HTMLDivElement>(null)
+  const results = useMemo(() => {
+    if (!query.trim() && !category) return icons
 
-  function showToast(message: string) {
+    const terms = query.trim().toLowerCase().split(/\s+/)
+    return searchableIcons
+      .filter(({ icon, text }) => (!category || category === icon.category) && terms.every((term) => text.includes(term)))
+      .map(({ icon }) => icon)
+  }, [query, category])
+  const hasMore = visibleCount < results.length
+  const visibleIcons = results.slice(0, visibleCount)
+
+  function resetVisibleIcons() {
+    setVisibleCount(batchSize)
+    const summary = resultsSummary.current
+    if (summary && summary.getBoundingClientRect().top < 0) summary.scrollIntoView()
+  }
+
+  useEffect(() => {
+    const sentinel = loadMore.current
+    if (!sentinel) return
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      observer.disconnect()
+      setVisibleCount(visibleCount + batchSize)
+    }, { rootMargin: '0px 0px 600px' })
+
+    observer.observe(sentinel)
+    return () => observer.disconnect()
+  }, [hasMore, visibleCount])
+
+  const showToast = useCallback((message: string) => {
     // Keep identical actions announceable in the same live region.
     const announcement = lastToast.current === message ? `${message}\u00a0` : message
     lastToast.current = announcement
     setToast(announcement)
-  }
+  }, [])
 
   useEffect(() => {
     if (homeMark.current) return bindHomeMark(homeMark.current)
@@ -137,12 +170,22 @@ function App() {
                 type="search"
                 placeholder="Try React, Python, or Docker"
                 value={query}
-                onChange={(event) => setQuery(event.currentTarget.value)}
+                onChange={(event) => {
+                  setQuery(event.currentTarget.value)
+                  resetVisibleIcons()
+                }}
               />
             </div>
             <div>
               <Label htmlFor="icon-category">Category</Label>
-              <Select id="icon-category" value={category} onChange={(event) => setCategory(event.currentTarget.value)}>
+              <Select
+                id="icon-category"
+                value={category}
+                onChange={(event) => {
+                  setCategory(event.currentTarget.value)
+                  resetVisibleIcons()
+                }}
+              >
                 <option value="">All categories</option>
                 {categories.map((name) => <option key={name} value={name}>{name}</option>)}
               </Select>
@@ -151,11 +194,13 @@ function App() {
         </div>
 
         <p ref={resultsSummary} role="status" className="mt-3 mb-3 text-sm tabular-nums text-muted">
-          {results.length} of {icons.length} icons
+          {hasMore
+            ? `Showing ${visibleIcons.length} of ${results.length} matching icons`
+            : `${results.length} of ${icons.length} icons`}
         </p>
         {results.length > 0 ? (
-          <ul role="list" aria-label="Icons" className="grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {results.map((icon) => <IconCard key={icon.slug} icon={icon} onAction={showToast} />)}
+          <ul role="list" aria-label="Icons" className="icon-results grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {visibleIcons.map((icon) => <GalleryIconCard key={icon.slug} icon={icon} onAction={showToast} />)}
           </ul>
         ) : (
           <div className="rounded-xl border border-line bg-white p-6">
@@ -166,6 +211,7 @@ function App() {
               onClick={() => {
                 setQuery('')
                 setCategory('')
+                resetVisibleIcons()
                 searchInput.current?.focus()
               }}
             >
@@ -173,6 +219,7 @@ function App() {
             </Button>
           </div>
         )}
+        {hasMore && <div ref={loadMore} aria-hidden="true" className="h-px" />}
         <p className="mt-8 text-sm text-muted">
           <a className="underline underline-offset-4" href="/skill-icons-license.txt">MIT license</a>
         </p>
