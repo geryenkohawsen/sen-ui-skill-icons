@@ -39,12 +39,6 @@
   }
 }
 
-.icon-results > :nth-child(n + 49) {
-  content-visibility: auto;
-  /* Content height only: the card's padding and border are added on top. */
-  contain-intrinsic-block-size: auto 8.625rem;
-}
-
 /* Header home mark: the splash G. Hover erases it in the writing direction,
    then redraws it with a wobble and the splash's orange swash. */
 .g-mark path {

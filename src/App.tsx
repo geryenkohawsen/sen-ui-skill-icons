@@ -1,4 +1,4 @@
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { memo, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { Button } from './components/controls'
 import { IconCard } from './IconCard'
 import { icons } from './icons'
@@ -21,7 +21,7 @@ const galleryIcons = [
   ...featured.flatMap((slug) => icons.filter((icon) => icon.slug === slug)),
   ...icons.filter((icon) => !featured.includes(icon.slug)),
 ]
-const batchSize = 48
+const firstPaintCount = 48
 const searchableIcons = galleryIcons.map((icon) => ({
   icon,
   text: [icon.name, icon.slug, icon.category, ...(icon.aliases ?? [])].join(' ').toLowerCase(),
@@ -35,12 +35,10 @@ const searchInput = document.querySelector<HTMLInputElement>('#search')!
 function App() {
   const [query, setQuery] = useState(() => searchInput.value || (new URLSearchParams(window.location.search).get('q') ?? ''))
   const [category, setCategory] = useState('')
-  const [visibleCount, setVisibleCount] = useState(batchSize)
   const [toast, setToast] = useState('')
   const lastToast = useRef('')
   const galleryHeading = useRef<HTMLHeadingElement>(null)
   const resultsSummary = useRef<HTMLParagraphElement>(null)
-  const loadMore = useRef<HTMLDivElement>(null)
   const results = useMemo(() => {
     if (!query.trim() && !category) return galleryIcons
 
@@ -49,33 +47,19 @@ function App() {
       .filter(({ icon, text }) => (!category || category === icon.category) && terms.every((term) => text.includes(term)))
       .map(({ icon }) => icon)
   }, [query, category])
-  const hasMore = visibleCount < results.length
-  const visibleIcons = results.slice(0, visibleCount)
+  // The first cards paint alone. The rest follow at once so the browser's find in page can reach every icon.
+  const allPainted = useDeferredValue(results, []) === results
+  const visibleIcons = allPainted ? results : results.slice(0, firstPaintCount)
 
   function showGallery(behavior: ScrollBehavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth') {
     galleryHeading.current?.focus({ preventScroll: true })
     galleryHeading.current?.scrollIntoView({ behavior })
   }
 
-  function resetVisibleIcons() {
-    setVisibleCount(batchSize)
+  function scrollToResults() {
     const summary = resultsSummary.current
     if (summary && summary.getBoundingClientRect().top < 0) summary.scrollIntoView()
   }
-
-  useEffect(() => {
-    const sentinel = loadMore.current
-    if (!sentinel) return
-
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return
-      observer.disconnect()
-      setVisibleCount(visibleCount + batchSize)
-    }, { rootMargin: '0px 0px 600px' })
-
-    observer.observe(sentinel)
-    return () => observer.disconnect()
-  }, [hasMore, visibleCount])
 
   const showToast = useCallback((message: string) => {
     // Keep identical actions announceable in the same live region.
@@ -107,7 +91,7 @@ function App() {
 
     searchInput.addEventListener('input', () => {
       setQuery(searchInput.value)
-      resetVisibleIcons()
+      scrollToResults()
     }, options)
     searchForm.addEventListener('submit', (event) => {
       event.preventDefault()
@@ -164,7 +148,7 @@ function App() {
                 aria-pressed={category === name}
                 onClick={() => {
                   setCategory(name)
-                  resetVisibleIcons()
+                  scrollToResults()
                 }}
               >
                 {name ? categoryLabels[name] ?? name : <>All <span className="tabular-nums">{icons.length}</span></>}
@@ -175,9 +159,7 @@ function App() {
 
         <div className="mt-4 mb-4 flex flex-wrap justify-between gap-x-6 gap-y-1 text-sm text-muted">
           <p ref={resultsSummary} role="status" className="tabular-nums">
-            {hasMore
-              ? `Showing ${visibleIcons.length} of ${results.length} matching icons`
-              : `${results.length} of ${icons.length} icons`}
+            {results.length} of {icons.length} icons
           </p>
           <p>
             Select an icon to copy its SVG URL. Missing one?{' '}
@@ -187,7 +169,7 @@ function App() {
           </p>
         </div>
         {results.length > 0 ? (
-          <ul role="list" aria-label="Icons" className="icon-results grid items-start gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
+          <ul role="list" aria-label="Icons" className="grid items-start gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
             {visibleIcons.map((icon) => <GalleryIconCard key={icon.slug} icon={icon} onAction={showToast} />)}
           </ul>
         ) : (
@@ -199,7 +181,7 @@ function App() {
               onClick={() => {
                 setQuery('')
                 setCategory('')
-                resetVisibleIcons()
+                scrollToResults()
                 searchInput.focus()
               }}
             >
@@ -207,7 +189,6 @@ function App() {
             </Button>
           </div>
         )}
-        {hasMore && <div ref={loadMore} aria-hidden="true" className="h-px" />}
       </section>
 
       <div role="status" className="pointer-events-none fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-20 flex justify-center">
