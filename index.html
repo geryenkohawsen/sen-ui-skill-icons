@@ -1,50 +1,194 @@
 <!doctype html>
-<html lang="en" class="bg-hero">
+<html lang="en" class="bg-hover">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Sen UI's Skill Icons: free SVG tech icons for your GitHub README or portfolio. Pick an icon, copy its URL, and paste it in." />
-    <meta name="theme-color" content="#efe4d2" />
+    <meta name="theme-color" content="#f8f3ea" />
     <meta name="google-site-verification" content="GgHhT3QlOPpc7OlkonppJ6mIGWv-COm9jX8KemYk7eI" />
     <title>Sen UI's Skill Icons | SVG icons for READMEs and portfolios</title>
     <link rel="stylesheet" href="/src/index.css" />
   </head>
   <body>
-    <div class="mx-auto flex min-h-dvh max-w-5xl flex-col px-5 sm:px-8">
-      <main class="my-auto py-16">
-        <h1 translate="no" class="font-serif text-5xl leading-none tracking-tight text-balance sm:text-8xl">Skill Icons</h1>
-        <p class="mt-6 max-w-xl text-lg text-pretty text-muted sm:text-xl">
-          Sen UI’s free SVG icons for your GitHub README or portfolio. Pick one, copy its URL, and paste it in.
-        </p>
+    <div class="mx-auto flex min-h-dvh max-w-7xl flex-col px-4 sm:px-8 lg:px-12">
+      <header class="flex min-h-16 items-center justify-between gap-4 border-b border-line">
+        <span translate="no" class="font-serif text-2xl tracking-tight">Skill Icons</span>
+        <a href="https://github.com/geryenkohawsen/sen-ui-skill-icons" aria-label="Skill Icons on GitHub" class="grid size-11 place-items-center rounded-lg hover:bg-hero">
+          <img src="/github.svg" width="21" height="21" alt="" />
+        </a>
+      </header>
 
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a href="/icons/" class="landing-action inline-flex min-h-12 touch-manipulation items-center rounded-lg bg-accent px-6 font-semibold text-white hover:bg-[#3e492e]">
-            Browse icons
+      <main class="my-auto grid gap-9 py-10 sm:gap-12 sm:py-14 lg:grid-cols-[minmax(0,4fr)_minmax(0,6fr)] lg:items-center lg:gap-10 xl:gap-16">
+        <div>
+          <h1 class="font-serif text-5xl leading-[0.98] tracking-tight text-balance sm:text-7xl lg:max-w-[13ch] xl:text-8xl">Show your stack.</h1>
+          <p class="mt-5 max-w-sm text-base/relaxed text-muted sm:text-lg/relaxed">
+            Free SVG icons for your GitHub README or portfolio.
+          </p>
+          <a href="/icons/#gallery" class="landing-action mt-6 inline-flex min-h-12 items-center gap-3 rounded-lg bg-accent px-5 font-semibold text-white hover:bg-accent-hover">
+            Browse icons <span aria-hidden="true">→</span>
           </a>
-          <a href="https://github.com/geryenkohawsen/sen-ui-skill-icons/issues" class="landing-action inline-flex min-h-12 touch-manipulation items-center rounded-lg border border-control px-6 font-semibold hover:bg-hover">
-            Request an icon
-          </a>
+          <p class="mt-4 text-sm text-muted">
+            <strong class="font-semibold text-ink">250+</strong> tools
+            <span class="mx-1" aria-hidden="true">·</span>
+            <strong class="font-semibold text-ink">500+</strong> SVG variants
+          </p>
         </div>
 
-        <ul role="list" aria-label="Example icons" class="mt-16 grid w-fit grid-cols-4 gap-4 sm:mt-20 sm:grid-cols-8">
-          <li><img src="/icons/react.svg" width="64" height="64" alt="React" class="landing-icon size-14 sm:size-16" /></li>
-          <li><img src="/icons/typescript.svg" width="64" height="64" alt="TypeScript" class="landing-icon size-14 sm:size-16" /></li>
-          <li><img src="/icons/python.svg" width="64" height="64" alt="Python" class="landing-icon size-14 sm:size-16" /></li>
-          <li><img src="/icons/docker.svg" width="64" height="64" alt="Docker" class="landing-icon size-14 sm:size-16" /></li>
-          <li><img src="/icons/nextjs.svg" width="64" height="64" alt="Next.js" class="landing-icon size-14 sm:size-16" /></li>
-          <li><img src="/icons/tailwindcss.svg" width="64" height="64" alt="Tailwind CSS" class="landing-icon size-14 sm:size-16" /></li>
-          <li><img src="/icons/rust.svg" width="64" height="64" alt="Rust" class="landing-icon size-14 sm:size-16" /></li>
-          <li><img src="/icons/figma.svg" width="64" height="64" alt="Figma" class="landing-icon size-14 sm:size-16" /></li>
-        </ul>
-        <p class="mt-6 text-xs text-muted sm:text-sm">
-          <code translate="no" class="wrap-anywhere">https://skill.sen-ui.com/icons/react.svg</code>
-        </p>
+        <section aria-labelledby="collection" class="rounded-2xl border border-line bg-white">
+          <h2 id="collection" class="px-4 py-4 text-sm font-semibold sm:px-5">Explore the collection</h2>
+          <ul role="list" class="grid grid-cols-4 gap-px overflow-clip rounded-b-2xl border-t border-line bg-line sm:grid-cols-6">
+            <li>
+              <a href="/icons/?q=react#gallery" class="landing-tile">
+                <img src="/icons/react-color.svg" width="42" height="42" alt="" decoding="async" />
+                <span>React</span>
+              </a>
+            </li>
+            <li>
+              <a href="/icons/?q=typescript#gallery" class="landing-tile">
+                <img src="/icons/typescript.svg" width="42" height="42" alt="" decoding="async" />
+                <span>TypeScript</span>
+              </a>
+            </li>
+            <li>
+              <a href="/icons/?q=python#gallery" class="landing-tile">
+                <img src="/icons/python-light.svg" width="42" height="42" alt="" decoding="async" />
+                <span>Python</span>
+              </a>
+            </li>
+            <li>
+              <a href="/icons/?q=docker#gallery" class="landing-tile">
+                <img src="/icons/docker.svg" width="42" height="42" alt="" decoding="async" />
+                <span>Docker</span>
+              </a>
+            </li>
+            <li>
+              <a href="/icons/?q=figma#gallery" class="landing-tile">
+                <img src="/icons/figma.svg" width="42" height="42" alt="" decoding="async" />
+                <span>Figma</span>
+              </a>
+            </li>
+            <li>
+              <a href="/icons/?q=github#gallery" class="landing-tile">
+                <img src="/icons/github-light.svg" width="42" height="42" alt="" decoding="async" />
+                <span>GitHub</span>
+              </a>
+            </li>
+            <li>
+              <a href="/icons/?q=javascript#gallery" class="landing-tile">
+                <img src="/icons/javascript.svg" width="42" height="42" alt="" decoding="async" />
+                <span>JavaScript</span>
+              </a>
+            </li>
+            <li>
+              <a href="/icons/?q=nextjs#gallery" class="landing-tile">
+                <img src="/icons/nextjs-color.svg" width="42" height="42" alt="" decoding="async" />
+                <span>Next.js</span>
+              </a>
+            </li>
+            <li>
+              <a href="/icons/?q=tailwindcss#gallery" class="landing-tile">
+                <img src="/icons/tailwindcss-color.svg" width="42" height="42" alt="" decoding="async" />
+                <span>Tailwind CSS</span>
+              </a>
+            </li>
+            <li>
+              <a href="/icons/?q=golang#gallery" class="landing-tile">
+                <img src="/icons/golang.svg" width="42" height="42" alt="" decoding="async" />
+                <span>Go</span>
+              </a>
+            </li>
+            <li>
+              <a href="/icons/?q=cloudflare#gallery" class="landing-tile">
+                <img src="/icons/cloudflare-light.svg" width="42" height="42" alt="" decoding="async" />
+                <span>Cloudflare</span>
+              </a>
+            </li>
+            <li>
+              <a href="/icons/?q=postgresql#gallery" class="landing-tile">
+                <img src="/icons/postgresql.svg" width="42" height="42" alt="" decoding="async" />
+                <span>PostgreSQL</span>
+              </a>
+            </li>
+            <li>
+              <a href="/icons/?q=rust#gallery" class="landing-tile">
+                <img src="/icons/rust.svg" width="42" height="42" alt="" decoding="async" />
+                <span>Rust</span>
+              </a>
+            </li>
+            <li>
+              <a href="/icons/?q=vuejs#gallery" class="landing-tile">
+                <img src="/icons/vuejs.svg" width="42" height="42" alt="" decoding="async" />
+                <span>Vue.js</span>
+              </a>
+            </li>
+            <li>
+              <a href="/icons/?q=kubernetes#gallery" class="landing-tile">
+                <img src="/icons/kubernetes.svg" width="42" height="42" alt="" decoding="async" />
+                <span>Kubernetes</span>
+              </a>
+            </li>
+            <li>
+              <a href="/icons/?q=mongodb#gallery" class="landing-tile">
+                <img src="/icons/mongodb.svg" width="42" height="42" alt="" decoding="async" />
+                <span>MongoDB</span>
+              </a>
+            </li>
+            <li>
+              <a href="/icons/?q=git#gallery" class="landing-tile">
+                <img src="/icons/git.svg" width="42" height="42" alt="" decoding="async" />
+                <span>Git</span>
+              </a>
+            </li>
+            <li>
+              <a href="/icons/?q=linux#gallery" class="landing-tile">
+                <img src="/icons/linux-light.svg" width="42" height="42" alt="" decoding="async" />
+                <span>Linux</span>
+              </a>
+            </li>
+            <li>
+              <a href="/icons/?q=svelte#gallery" class="landing-tile">
+                <img src="/icons/svelte.svg" width="42" height="42" alt="" decoding="async" />
+                <span>Svelte</span>
+              </a>
+            </li>
+            <li>
+              <a href="/icons/?q=aws#gallery" class="landing-tile">
+                <img src="/icons/aws-light.svg" width="42" height="42" alt="" decoding="async" />
+                <span>AWS</span>
+              </a>
+            </li>
+            <li>
+              <a href="/icons/?q=vscode#gallery" class="landing-tile">
+                <img src="/icons/vscode.svg" width="42" height="42" alt="" decoding="async" />
+                <span>VS Code</span>
+              </a>
+            </li>
+            <li>
+              <a href="/icons/?q=tensorflow#gallery" class="landing-tile">
+                <img src="/icons/tensorflow-light.svg" width="42" height="42" alt="" decoding="async" />
+                <span>TensorFlow</span>
+              </a>
+            </li>
+            <li>
+              <a href="/icons/?q=discord#gallery" class="landing-tile">
+                <img src="/icons/discord-color.svg" width="42" height="42" alt="" decoding="async" />
+                <span>Discord</span>
+              </a>
+            </li>
+            <li>
+              <a href="/icons/?q=godot#gallery" class="landing-tile">
+                <img src="/icons/godot.svg" width="42" height="42" alt="" decoding="async" />
+                <span>Godot</span>
+              </a>
+            </li>
+          </ul>
+        </section>
       </main>
 
-      <footer class="flex flex-wrap gap-x-6 text-sm text-muted">
-        <a href="https://github.com/geryenkohawsen/sen-ui-skill-icons" class="inline-flex min-h-11 items-center underline-offset-4 hover:text-ink hover:underline">GitHub</a>
-        <a href="/skill-icons-license.txt" class="inline-flex min-h-11 items-center underline-offset-4 hover:text-ink hover:underline">MIT license</a>
+      <footer class="flex flex-wrap gap-x-5 border-t border-line py-2 text-sm text-muted sm:gap-x-6">
         <a href="https://www.sen-ui.com/" class="inline-flex min-h-11 items-center underline-offset-4 hover:text-ink hover:underline">Sen UI</a>
+        <a href="/skill-icons-license.txt" class="inline-flex min-h-11 items-center underline-offset-4 hover:text-ink hover:underline">MIT license</a>
+        <a href="https://github.com/geryenkohawsen/sen-ui-skill-icons/issues" class="inline-flex min-h-11 items-center underline-offset-4 hover:text-ink hover:underline">Request an icon</a>
       </footer>
     </div>
   </body>

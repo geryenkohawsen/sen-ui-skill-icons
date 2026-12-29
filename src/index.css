@@ -8,6 +8,7 @@
   --color-ink: #30271e;
   --color-muted: #665849;
   --color-accent: #4c583a;
+  --color-accent-hover: #3e492e;
 }
 
 @layer base {
@@ -31,6 +32,20 @@
   background-size: 24px 24px;
 }
 
+.landing-tile {
+  @apply flex h-full min-h-20 flex-col items-center justify-center gap-2 bg-white px-1 py-2 text-center text-xs font-medium leading-tight text-muted;
+  overflow-wrap: anywhere;
+}
+
+.landing-tile:hover,
+.landing-tile:focus-visible {
+  @apply bg-hero text-ink;
+}
+
+.landing-tile:focus-visible {
+  outline-offset: -2px;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .gallery-filters:not(:focus-within) {
     transition: translate 180ms ease-out;
@@ -44,19 +59,12 @@
     scale: 0.98;
   }
 
-  .landing-icon {
-    animation: landing-icon 400ms ease-out both;
+  .landing-tile {
+    transition: background-color 150ms ease-out, color 150ms ease-out;
   }
 
   .icon-copy-check {
     animation: icon-copy-check 1s ease-out both;
-  }
-}
-
-@keyframes landing-icon {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
   }
 }
 

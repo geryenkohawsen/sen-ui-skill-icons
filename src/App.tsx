@@ -6,11 +6,12 @@ import { icons } from './icons'
 const categories = [...new Set(icons.map((icon) => icon.category))].sort()
 
 function App() {
-  const [query, setQuery] = useState('')
+  const [query, setQuery] = useState(() => new URLSearchParams(window.location.search).get('q') ?? '')
   const [category, setCategory] = useState('')
   const [filtersHidden, setFiltersHidden] = useState(false)
   const [toast, setToast] = useState('')
   const lastToast = useRef('')
+  const galleryHeading = useRef<HTMLHeadingElement>(null)
   const resultsSummary = useRef<HTMLParagraphElement>(null)
   const searchInput = useRef<HTMLInputElement>(null)
   const terms = query.trim().toLowerCase().split(/\s+/)
@@ -25,6 +26,13 @@ function App() {
     lastToast.current = announcement
     setToast(announcement)
   }
+
+  useEffect(() => {
+    if (window.location.hash === '#gallery') {
+      galleryHeading.current?.focus({ preventScroll: true })
+      galleryHeading.current?.scrollIntoView()
+    }
+  }, [])
 
   useEffect(() => {
     if (!toast) return
@@ -89,7 +97,7 @@ function App() {
       </header>
 
       <section aria-labelledby="gallery" className="mx-auto max-w-7xl px-5 pt-9 pb-16 sm:px-8 sm:pt-12 lg:px-12">
-        <h2 id="gallery" className="text-2xl font-semibold tracking-tight sm:text-3xl">
+        <h2 id="gallery" ref={galleryHeading} tabIndex={-1} className="text-2xl font-semibold tracking-tight sm:text-3xl">
           Icon gallery
         </h2>
 
