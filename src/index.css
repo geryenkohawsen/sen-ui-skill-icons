@@ -32,18 +32,123 @@
   background-size: 24px 24px;
 }
 
-.landing-tile {
-  @apply flex h-full min-h-20 flex-col items-center justify-center gap-2 bg-white px-1 py-2 text-center text-xs font-medium leading-tight text-muted;
-  overflow-wrap: anywhere;
+.logo-carousel {
+  --logo-size: clamp(2.75rem, 13vw, 4.5rem);
+  --logo-gap: clamp(0.625rem, 2vw, 1.5rem);
+  --logo-natural-step: calc(var(--logo-size) + var(--logo-gap));
+
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--logo-gap);
+  inline-size: calc(5 * var(--logo-size) + 4 * var(--logo-gap));
+  max-inline-size: 100%;
+  justify-self: center;
+
+  @media (width >= 64rem) {
+    --logo-size: clamp(4.5rem, 8vw, 6.5rem);
+  }
 }
 
-.landing-tile:hover,
-.landing-tile:focus-visible {
-  @apply bg-hero text-ink;
+.logo-carousel__lane {
+  display: grid;
+  align-content: start;
+  gap: var(--logo-gap);
 }
 
-.landing-tile:focus-visible {
+.logo-carousel__lane a {
+  @apply block self-start rounded-2xl touch-manipulation hover:brightness-110;
+}
+
+.logo-carousel__lane a:focus-visible {
   outline-offset: -2px;
+}
+
+.logo-carousel__lane img {
+  inline-size: 100%;
+  block-size: auto;
+}
+
+/* Each lane cycles eight links and wraps them outside its visible area. */
+@supports (height: 1cqb) and selector(:has(a:focus-visible)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .logo-carousel {
+      container-type: size;
+      min-block-size: max(calc(5 * var(--logo-natural-step)), 45svh);
+      overflow: clip;
+      mask-image: linear-gradient(to bottom, transparent, black 8% 92%, transparent);
+
+      @media (width >= 64rem) {
+        min-block-size: 28rem;
+      }
+    }
+
+    .logo-carousel:has(a:focus-visible) {
+      overflow: auto;
+      mask-image: none;
+    }
+
+    .logo-carousel__lane {
+      --logo-step: max(var(--logo-natural-step), calc(100cqb / 7));
+
+      grid-auto-rows: var(--logo-step);
+      gap: 0;
+    }
+
+    .logo-carousel:where(:not(:has(a:focus-visible))) .logo-carousel__lane a {
+      animation: logo-carousel-scroll calc(8 * var(--logo-step-time)) linear infinite;
+      animation-delay: calc((var(--logo-slot) - 7 - var(--logo-phase)) * var(--logo-step-time));
+    }
+
+    .logo-carousel__lane:nth-child(1) {
+      --logo-phase: 0.04;
+      --logo-step-time: 6.2s;
+    }
+
+    .logo-carousel__lane:nth-child(2) {
+      --logo-phase: 0.22;
+      --logo-step-time: 5.5s;
+    }
+
+    .logo-carousel__lane:nth-child(3) {
+      --logo-phase: 0.38;
+      --logo-step-time: 6.8s;
+    }
+
+    .logo-carousel__lane:nth-child(4) {
+      --logo-phase: 0.57;
+      --logo-step-time: 5.9s;
+    }
+
+    .logo-carousel__lane:nth-child(5) {
+      --logo-phase: 0.76;
+      --logo-step-time: 6.5s;
+    }
+
+    .logo-carousel__lane a:nth-child(1) { --logo-slot: 0; }
+    .logo-carousel__lane a:nth-child(2) { --logo-slot: 1; }
+    .logo-carousel__lane a:nth-child(3) { --logo-slot: 2; }
+    .logo-carousel__lane a:nth-child(4) { --logo-slot: 3; }
+    .logo-carousel__lane a:nth-child(5) { --logo-slot: 4; }
+    .logo-carousel__lane a:nth-child(6) { --logo-slot: 5; }
+    .logo-carousel__lane a:nth-child(7) { --logo-slot: 6; }
+    .logo-carousel__lane a:nth-child(8) { --logo-slot: 7; }
+
+    @media (hover: hover) {
+      .logo-carousel:hover .logo-carousel__lane a {
+        animation-play-state: paused;
+      }
+    }
+  }
+}
+
+@keyframes logo-carousel-scroll {
+  from {
+    translate: 0 calc((7 - var(--logo-slot)) * var(--logo-step));
+  }
+
+  to {
+    translate: 0 calc((-1 - var(--logo-slot)) * var(--logo-step));
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -57,10 +162,6 @@
 
   .landing-action:active {
     scale: 0.98;
-  }
-
-  .landing-tile {
-    transition: background-color 150ms ease-out, color 150ms ease-out;
   }
 
   .icon-copy-check {

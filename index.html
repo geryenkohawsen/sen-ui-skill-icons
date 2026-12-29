@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="/src/index.css" />
   </head>
   <body>
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-2 focus:z-10 focus:rounded-lg focus:bg-white focus:px-3 focus:py-2">Skip to content</a>
     <div class="mx-auto flex min-h-dvh max-w-7xl flex-col px-4 sm:px-8 lg:px-12">
       <header class="flex min-h-16 items-center justify-between gap-4 border-b border-line">
         <span translate="no" class="font-serif text-2xl tracking-tight">Skill Icons</span>
@@ -18,8 +19,8 @@
         </a>
       </header>
 
-      <main class="my-auto grid gap-9 py-10 sm:gap-12 sm:py-14 lg:grid-cols-[minmax(0,4fr)_minmax(0,6fr)] lg:items-center lg:gap-10 xl:gap-16">
-        <div>
+      <main id="main-content" tabindex="-1" class="grid flex-1 grid-rows-[auto_minmax(min-content,1fr)] gap-8 pt-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,6fr)] lg:grid-rows-[minmax(min-content,1fr)] lg:gap-10 lg:pt-0 xl:gap-16">
+        <div class="lg:self-center lg:py-10">
           <h1 class="font-serif text-5xl leading-[0.98] tracking-tight text-balance sm:text-7xl lg:max-w-[13ch] xl:text-8xl">Show your stack.</h1>
           <p class="mt-5 max-w-sm text-base/relaxed text-muted sm:text-lg/relaxed">
             Free SVG icons for your GitHub README or portfolio.
@@ -34,154 +35,137 @@
           </p>
         </div>
 
-        <section aria-labelledby="collection" class="rounded-2xl border border-line bg-white">
-          <h2 id="collection" class="px-4 py-4 text-sm font-semibold sm:px-5">Explore the collection</h2>
-          <ul role="list" class="grid grid-cols-4 gap-px overflow-clip rounded-b-2xl border-t border-line bg-line sm:grid-cols-6">
-            <li>
-              <a href="/icons/?q=react#gallery" class="landing-tile">
-                <img src="/icons/react-color.svg" width="42" height="42" alt="" decoding="async" />
-                <span>React</span>
-              </a>
-            </li>
-            <li>
-              <a href="/icons/?q=typescript#gallery" class="landing-tile">
-                <img src="/icons/typescript.svg" width="42" height="42" alt="" decoding="async" />
-                <span>TypeScript</span>
-              </a>
-            </li>
-            <li>
-              <a href="/icons/?q=python#gallery" class="landing-tile">
-                <img src="/icons/python-light.svg" width="42" height="42" alt="" decoding="async" />
-                <span>Python</span>
-              </a>
-            </li>
-            <li>
-              <a href="/icons/?q=docker#gallery" class="landing-tile">
-                <img src="/icons/docker.svg" width="42" height="42" alt="" decoding="async" />
-                <span>Docker</span>
-              </a>
-            </li>
-            <li>
-              <a href="/icons/?q=figma#gallery" class="landing-tile">
-                <img src="/icons/figma.svg" width="42" height="42" alt="" decoding="async" />
-                <span>Figma</span>
-              </a>
-            </li>
-            <li>
-              <a href="/icons/?q=github#gallery" class="landing-tile">
-                <img src="/icons/github-light.svg" width="42" height="42" alt="" decoding="async" />
-                <span>GitHub</span>
-              </a>
-            </li>
-            <li>
-              <a href="/icons/?q=javascript#gallery" class="landing-tile">
-                <img src="/icons/javascript.svg" width="42" height="42" alt="" decoding="async" />
-                <span>JavaScript</span>
-              </a>
-            </li>
-            <li>
-              <a href="/icons/?q=nextjs#gallery" class="landing-tile">
-                <img src="/icons/nextjs-color.svg" width="42" height="42" alt="" decoding="async" />
-                <span>Next.js</span>
-              </a>
-            </li>
-            <li>
-              <a href="/icons/?q=tailwindcss#gallery" class="landing-tile">
-                <img src="/icons/tailwindcss-color.svg" width="42" height="42" alt="" decoding="async" />
-                <span>Tailwind CSS</span>
-              </a>
-            </li>
-            <li>
-              <a href="/icons/?q=golang#gallery" class="landing-tile">
-                <img src="/icons/golang.svg" width="42" height="42" alt="" decoding="async" />
-                <span>Go</span>
-              </a>
-            </li>
-            <li>
-              <a href="/icons/?q=cloudflare#gallery" class="landing-tile">
-                <img src="/icons/cloudflare-light.svg" width="42" height="42" alt="" decoding="async" />
-                <span>Cloudflare</span>
-              </a>
-            </li>
-            <li>
-              <a href="/icons/?q=postgresql#gallery" class="landing-tile">
-                <img src="/icons/postgresql.svg" width="42" height="42" alt="" decoding="async" />
-                <span>PostgreSQL</span>
-              </a>
-            </li>
-            <li>
-              <a href="/icons/?q=rust#gallery" class="landing-tile">
-                <img src="/icons/rust.svg" width="42" height="42" alt="" decoding="async" />
-                <span>Rust</span>
-              </a>
-            </li>
-            <li>
-              <a href="/icons/?q=vuejs#gallery" class="landing-tile">
-                <img src="/icons/vuejs.svg" width="42" height="42" alt="" decoding="async" />
-                <span>Vue.js</span>
-              </a>
-            </li>
-            <li>
-              <a href="/icons/?q=kubernetes#gallery" class="landing-tile">
-                <img src="/icons/kubernetes.svg" width="42" height="42" alt="" decoding="async" />
-                <span>Kubernetes</span>
-              </a>
-            </li>
-            <li>
-              <a href="/icons/?q=mongodb#gallery" class="landing-tile">
-                <img src="/icons/mongodb.svg" width="42" height="42" alt="" decoding="async" />
-                <span>MongoDB</span>
-              </a>
-            </li>
-            <li>
-              <a href="/icons/?q=git#gallery" class="landing-tile">
-                <img src="/icons/git.svg" width="42" height="42" alt="" decoding="async" />
-                <span>Git</span>
-              </a>
-            </li>
-            <li>
-              <a href="/icons/?q=linux#gallery" class="landing-tile">
-                <img src="/icons/linux-light.svg" width="42" height="42" alt="" decoding="async" />
-                <span>Linux</span>
-              </a>
-            </li>
-            <li>
-              <a href="/icons/?q=svelte#gallery" class="landing-tile">
-                <img src="/icons/svelte.svg" width="42" height="42" alt="" decoding="async" />
-                <span>Svelte</span>
-              </a>
-            </li>
-            <li>
-              <a href="/icons/?q=aws#gallery" class="landing-tile">
-                <img src="/icons/aws-light.svg" width="42" height="42" alt="" decoding="async" />
-                <span>AWS</span>
-              </a>
-            </li>
-            <li>
-              <a href="/icons/?q=vscode#gallery" class="landing-tile">
-                <img src="/icons/vscode.svg" width="42" height="42" alt="" decoding="async" />
-                <span>VS Code</span>
-              </a>
-            </li>
-            <li>
-              <a href="/icons/?q=tensorflow#gallery" class="landing-tile">
-                <img src="/icons/tensorflow-light.svg" width="42" height="42" alt="" decoding="async" />
-                <span>TensorFlow</span>
-              </a>
-            </li>
-            <li>
-              <a href="/icons/?q=discord#gallery" class="landing-tile">
-                <img src="/icons/discord-color.svg" width="42" height="42" alt="" decoding="async" />
-                <span>Discord</span>
-              </a>
-            </li>
-            <li>
-              <a href="/icons/?q=godot#gallery" class="landing-tile">
-                <img src="/icons/godot.svg" width="42" height="42" alt="" decoding="async" />
-                <span>Godot</span>
-              </a>
-            </li>
-          </ul>
+        <section aria-label="Featured icons" class="logo-carousel">
+          <div class="logo-carousel__lane">
+            <a href="/icons/?q=react#gallery">
+              <img src="/icons/react-color.svg" width="104" height="104" alt="React" decoding="async" />
+            </a>
+            <a href="/icons/?q=github#gallery">
+              <img src="/icons/github-light.svg" width="104" height="104" alt="GitHub" decoding="async" />
+            </a>
+            <a href="/icons/?q=cloudflare#gallery">
+              <img src="/icons/cloudflare-light.svg" width="104" height="104" alt="Cloudflare" decoding="async" />
+            </a>
+            <a href="/icons/?q=mongodb#gallery">
+              <img src="/icons/mongodb.svg" width="104" height="104" alt="MongoDB" decoding="async" />
+            </a>
+            <a href="/icons/?q=vscode#gallery">
+              <img src="/icons/vscode.svg" width="104" height="104" alt="VS Code" decoding="async" />
+            </a>
+            <a href="/icons/?q=graphql#gallery">
+              <img src="/icons/graphql-color.svg" width="104" height="104" alt="GraphQL" decoding="async" />
+            </a>
+            <a href="/icons/?q=claude#gallery">
+              <img src="/icons/claude-color.svg" width="104" height="104" alt="Claude" decoding="async" />
+            </a>
+            <a href="/icons/?q=mongoose#gallery">
+              <img src="/icons/mongoose-color.svg" width="104" height="104" alt="Mongoose" decoding="async" />
+            </a>
+          </div>
+          <div class="logo-carousel__lane">
+            <a href="/icons/?q=typescript#gallery">
+              <img src="/icons/typescript.svg" width="104" height="104" alt="TypeScript" decoding="async" />
+            </a>
+            <a href="/icons/?q=javascript#gallery">
+              <img src="/icons/javascript.svg" width="104" height="104" alt="JavaScript" decoding="async" />
+            </a>
+            <a href="/icons/?q=postgresql#gallery">
+              <img src="/icons/postgresql.svg" width="104" height="104" alt="PostgreSQL" decoding="async" />
+            </a>
+            <a href="/icons/?q=git#gallery">
+              <img src="/icons/git.svg" width="104" height="104" alt="Git" decoding="async" />
+            </a>
+            <a href="/icons/?q=tensorflow#gallery">
+              <img src="/icons/tensorflow-light.svg" width="104" height="104" alt="TensorFlow" decoding="async" />
+            </a>
+            <a href="/icons/?q=n8n#gallery">
+              <img src="/icons/n8n-color.svg" width="104" height="104" alt="n8n" decoding="async" />
+            </a>
+            <a href="/icons/?q=astro#gallery">
+              <img src="/icons/astro.svg" width="104" height="104" alt="Astro" decoding="async" />
+            </a>
+            <a href="/icons/?q=blender#gallery">
+              <img src="/icons/blender.svg" width="104" height="104" alt="Blender" decoding="async" />
+            </a>
+          </div>
+          <div class="logo-carousel__lane">
+            <a href="/icons/?q=python#gallery">
+              <img src="/icons/python-light.svg" width="104" height="104" alt="Python" decoding="async" />
+            </a>
+            <a href="/icons/?q=nextjs#gallery">
+              <img src="/icons/nextjs-color.svg" width="104" height="104" alt="Next.js" decoding="async" />
+            </a>
+            <a href="/icons/?q=rust#gallery">
+              <img src="/icons/rust.svg" width="104" height="104" alt="Rust" decoding="async" />
+            </a>
+            <a href="/icons/?q=linux#gallery">
+              <img src="/icons/linux-light.svg" width="104" height="104" alt="Linux" decoding="async" />
+            </a>
+            <a href="/icons/?q=discord#gallery">
+              <img src="/icons/discord-color.svg" width="104" height="104" alt="Discord" decoding="async" />
+            </a>
+            <a href="/icons/?q=supabase#gallery">
+              <img src="/icons/supabase.svg" width="104" height="104" alt="Supabase" decoding="async" />
+            </a>
+            <a href="/icons/?q=drupal#gallery">
+              <img src="/icons/drupal-color.svg" width="104" height="104" alt="Drupal" decoding="async" />
+            </a>
+            <a href="/icons/?q=ruby#gallery">
+              <img src="/icons/ruby.svg" width="104" height="104" alt="Ruby" decoding="async" />
+            </a>
+          </div>
+          <div class="logo-carousel__lane">
+            <a href="/icons/?q=docker#gallery">
+              <img src="/icons/docker.svg" width="104" height="104" alt="Docker" decoding="async" />
+            </a>
+            <a href="/icons/?q=tailwindcss#gallery">
+              <img src="/icons/tailwindcss-color.svg" width="104" height="104" alt="Tailwind CSS" decoding="async" />
+            </a>
+            <a href="/icons/?q=vuejs#gallery">
+              <img src="/icons/vuejs.svg" width="104" height="104" alt="Vue.js" decoding="async" />
+            </a>
+            <a href="/icons/?q=svelte#gallery">
+              <img src="/icons/svelte.svg" width="104" height="104" alt="Svelte" decoding="async" />
+            </a>
+            <a href="/icons/?q=godot#gallery">
+              <img src="/icons/godot.svg" width="104" height="104" alt="Godot" decoding="async" />
+            </a>
+            <a href="/icons/?q=zig#gallery">
+              <img src="/icons/zig-color.svg" width="104" height="104" alt="Zig" decoding="async" />
+            </a>
+            <a href="/icons/?q=gemini#gallery">
+              <img src="/icons/gemini-color.svg" width="104" height="104" alt="Gemini" decoding="async" />
+            </a>
+            <a href="/icons/?q=redis#gallery">
+              <img src="/icons/redis.svg" width="104" height="104" alt="Redis" decoding="async" />
+            </a>
+          </div>
+          <div class="logo-carousel__lane">
+            <a href="/icons/?q=figma#gallery">
+              <img src="/icons/figma.svg" width="104" height="104" alt="Figma" decoding="async" />
+            </a>
+            <a href="/icons/?q=golang#gallery">
+              <img src="/icons/golang.svg" width="104" height="104" alt="Go" decoding="async" />
+            </a>
+            <a href="/icons/?q=kubernetes#gallery">
+              <img src="/icons/kubernetes.svg" width="104" height="104" alt="Kubernetes" decoding="async" />
+            </a>
+            <a href="/icons/?q=aws#gallery">
+              <img src="/icons/aws-light.svg" width="104" height="104" alt="AWS" decoding="async" />
+            </a>
+            <a href="/icons/?q=nuxtjs#gallery">
+              <img src="/icons/nuxtjs-color.svg" width="104" height="104" alt="Nuxt" decoding="async" />
+            </a>
+            <a href="/icons/?q=vite#gallery">
+              <img src="/icons/vite-light.svg" width="104" height="104" alt="Vite" decoding="async" />
+            </a>
+            <a href="/icons/?q=kotlin#gallery">
+              <img src="/icons/kotlin.svg" width="104" height="104" alt="Kotlin" decoding="async" />
+            </a>
+            <a href="/icons/?q=neovim#gallery">
+              <img src="/icons/neovim.svg" width="104" height="104" alt="Neovim" decoding="async" />
+            </a>
+          </div>
         </section>
       </main>
 
