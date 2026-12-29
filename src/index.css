@@ -32,6 +32,56 @@
   background-size: 24px 24px;
 }
 
+/* Sidebar home mark: the splash G. Hover erases it in the writing direction,
+   then redraws it with a wobble and the splash's orange swash. */
+.g-mark path {
+  stroke-dasharray: 1;
+}
+
+.g-mark-swash {
+  stroke-dashoffset: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .g-mark svg {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .g-mark[data-play] svg {
+    animation: g-mark-wobble 1100ms cubic-bezier(0.34, 1.4, 0.64, 1);
+  }
+
+  .g-mark[data-play] .g-mark-stroke {
+    animation: g-mark-redraw 1100ms ease-in-out;
+  }
+
+  .g-mark[data-play] .g-mark-swash {
+    animation: g-mark-swash 1100ms ease-out;
+  }
+}
+
+@keyframes g-mark-redraw {
+  0% { stroke-dashoffset: 0; }
+  28% { stroke-dashoffset: -1; }
+  28.01% { stroke-dashoffset: 1; }
+  85%, 100% { stroke-dashoffset: 0; }
+}
+
+@keyframes g-mark-wobble {
+  0% { transform: none; }
+  25% { transform: rotate(-14deg) scale(0.82); }
+  60% { transform: rotate(8deg) scale(1.12); }
+  80% { transform: rotate(-3deg) scale(1); }
+  100% { transform: none; }
+}
+
+@keyframes g-mark-swash {
+  0%, 62% { stroke-dashoffset: 1; opacity: 1; }
+  82% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
 .logo-carousel {
   --logo-size: clamp(2.75rem, 13vw, 4.5rem);
   --logo-gap: clamp(0.625rem, 2vw, 1.5rem);

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Button, Input, Label, Select } from './components/controls'
+import { bindHomeMark } from './home-mark'
 import { IconCard } from './IconCard'
 import { icons } from './icons'
 
@@ -10,6 +11,7 @@ function App() {
   const [category, setCategory] = useState('')
   const [filtersHidden, setFiltersHidden] = useState(false)
   const [toast, setToast] = useState('')
+  const homeMark = useRef<HTMLAnchorElement>(null)
   const lastToast = useRef('')
   const galleryHeading = useRef<HTMLHeadingElement>(null)
   const resultsSummary = useRef<HTMLParagraphElement>(null)
@@ -26,6 +28,10 @@ function App() {
     lastToast.current = announcement
     setToast(announcement)
   }
+
+  useEffect(() => {
+    if (homeMark.current) return bindHomeMark(homeMark.current)
+  }, [])
 
   useEffect(() => {
     if (window.location.hash === '#gallery') {
@@ -76,19 +82,32 @@ function App() {
           >
             Request an icon
           </a>
-          <a
-            className="group absolute top-5 right-5 grid size-11 place-items-center rounded-full sm:right-8 lg:right-12"
-            href="https://github.com/geryenkohawsen/sen-ui-skill-icons"
-            aria-label="View Skill Icons on GitHub"
-          >
-            <img
-              src="/github.svg"
-              width="22"
-              height="22"
-              alt=""
-              className="motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:scale-110 motion-safe:group-hover:-rotate-6"
-            />
-          </a>
+          <div className="absolute top-5 right-5 flex items-center gap-2 sm:right-8 lg:right-12">
+            <a
+              href="https://gery.jp/"
+              ref={homeMark}
+              aria-label="Gery’s website"
+              className="g-mark grid size-11 place-items-center rounded-full text-ink"
+            >
+              <svg viewBox="40 40 200 220" className="size-6 overflow-visible" fill="none" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path className="g-mark-stroke" d="M 212 92 C 196 68 154 58 120 73 C 78 92 56 138 69 178 C 82 218 128 237 166 221 C 199 207 215 172 212 140 C 198 145 178 148 161 146" pathLength={1} stroke="currentColor" strokeWidth={15} />
+                <path className="g-mark-swash" d="M 62 252 C 110 240 170 238 222 246" pathLength={1} stroke="#f0a25f" strokeWidth={12} />
+              </svg>
+            </a>
+            <a
+              className="group grid size-11 place-items-center rounded-full"
+              href="https://github.com/geryenkohawsen/sen-ui-skill-icons"
+              aria-label="View Skill Icons on GitHub"
+            >
+              <img
+                src="/github.svg"
+                width="22"
+                height="22"
+                alt=""
+                className="motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:scale-110 motion-safe:group-hover:-rotate-6"
+              />
+            </a>
+          </div>
           <h1 className="font-serif text-4xl leading-none tracking-tight sm:text-7xl">Skill Icons</h1>
           <p className="mx-auto mt-5 text-base text-muted sm:text-lg">
             Sen UI’s community-maintained SVG icons for developer portfolios and GitHub READMEs.
