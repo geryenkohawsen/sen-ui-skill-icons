@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Button, Input } from './components/controls'
+import { Button } from './components/controls'
 import type { Icon } from './icons'
 
 function IconPreview({ path, label, onCopy }: { path: string; label: string; onCopy: (path: string) => Promise<boolean> }) {
@@ -18,7 +18,7 @@ function IconPreview({ path, label, onCopy }: { path: string; label: string; onC
 
   return (
     <Button
-      className="group relative grid cursor-pointer touch-manipulation place-items-center px-3 py-5 hover:bg-hover focus-visible:-outline-offset-4 motion-safe:transition-colors motion-safe:duration-200"
+      className="group relative grid h-20 cursor-pointer touch-manipulation place-items-center rounded-2xl border border-line hover:border-accent hover:bg-hover motion-safe:transition-colors motion-safe:duration-200"
       aria-label={`Copy SVG URL for ${label}`}
       onClick={() => void copy()}
     >
@@ -28,10 +28,10 @@ function IconPreview({ path, label, onCopy }: { path: string; label: string; onC
         height="56"
         alt=""
         loading="lazy"
-        className={`motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out ${confirmation === null ? 'motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:scale-110' : ''}`}
+        className={`motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out ${confirmation === null ? 'motion-safe:group-hover:scale-110 motion-safe:group-active:scale-95' : ''}`}
       />
       {confirmation !== null && (
-        <span key={confirmation} aria-hidden="true" className="icon-copy-check pointer-events-none absolute grid size-14 place-items-center rounded-xl bg-accent text-white">
+        <span key={confirmation} aria-hidden="true" className="icon-copy-check pointer-events-none absolute grid size-14 place-items-center rounded-xl bg-accent text-surface">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
             <path d="m5 12 4 4L19 6" />
           </svg>
@@ -64,21 +64,20 @@ export function IconCard({ icon, onAction }: { icon: Icon; onAction: (message: s
     { path, label: icon.hasLight || icon.hasColor ? `${icon.name} (dark)` : icon.name },
     ...(icon.hasColor ? [{ path: `/icons/${icon.slug}-color.svg`, label: `${icon.name} (color)` }] : []),
   ]
-  const gridCols = variants.length === 3 ? 'grid-cols-3' : variants.length === 2 ? 'grid-cols-2' : 'grid-cols-1'
 
   return (
-    <li className="min-w-0 overflow-hidden rounded-xl border border-line bg-white">
-      <div className={`grid divide-x divide-line border-b border-line ${gridCols}`}>
+    <li className="icon-card min-w-0 rounded-2xl border border-line bg-surface p-4 hover:border-accent/50">
+      <div className="grid grid-cols-3 gap-3">
         {variants.map((variant) => (
           <IconPreview key={variant.path} path={variant.path} label={variant.label} onCopy={copyUrl} />
         ))}
       </div>
 
-      <div className="p-4">
-        <h3 className="text-lg font-semibold tracking-tight">{icon.name}</h3>
-        <p className="mt-1 text-sm text-muted">{icon.category}</p>
+      <div className="px-1 pt-3">
+        <h2 className="text-lg/6 font-bold tracking-tight">{icon.name}</h2>
+        <p className="mt-0.5 text-sm text-muted">{icon.category}</p>
         {fallbackText && (
-          <Input
+          <input
             className="mt-2 w-full rounded-md border border-control px-2 py-2 font-mono text-xs"
             aria-label={`Copyable SVG URL for ${icon.name}`}
             value={fallbackText}

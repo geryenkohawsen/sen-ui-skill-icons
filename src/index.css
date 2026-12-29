@@ -1,19 +1,37 @@
 @import 'tailwindcss';
 
+/* Dark when the visitor picks it, or when the system asks for it and they have not picked. */
+@custom-variant dark {
+  :root[data-theme='dark'] & {
+    @slot;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) & {
+      @slot;
+    }
+  }
+}
+
 @theme {
-  --color-hero: #efe4d2;
-  --color-hover: #f8f3ea;
-  --color-line: #dfd4c4;
-  --color-control: #918271;
-  --color-ink: #30271e;
-  --color-muted: #665849;
-  --color-accent: #4c583a;
-  --color-accent-hover: #3e492e;
+  --color-surface: light-dark(#ffffff, #10131d);
+  --color-hover: light-dark(#eef2ff, #1c2033);
+  --color-line: light-dark(#e3e8f5, #232838);
+  --color-control: light-dark(#7d88a3, #6b738c);
+  --color-ink: light-dark(#0b1533, #ffffff);
+  --color-muted: light-dark(#52607a, #a9afc0);
+  --color-accent: light-dark(#4f46e5, #b4b9ff);
 }
 
 @layer base {
   :root {
-    @apply scheme-light bg-white text-ink scroll-pt-48 sm:scroll-pt-28;
+    /* Leaves room for the sticky search. */
+    @apply text-ink scroll-pt-28;
+    color-scheme: light dark;
+    background: light-dark(#fdfdff, #070a12);
+
+    &[data-theme='light'] { color-scheme: light; }
+    &[data-theme='dark'] { color-scheme: dark; }
   }
 
   :focus-visible {
@@ -21,23 +39,13 @@
   }
 }
 
-.gallery-filters[data-hidden]:not(:focus-within) {
-  translate: 0 -100%;
-  pointer-events: none;
-}
-
-.icon-preview-grid {
-  background-color: white;
-  background-image: conic-gradient(var(--color-hover) 25%, white 0 50%, var(--color-hover) 0 75%, white 0);
-  background-size: 24px 24px;
-}
-
 .icon-results > :nth-child(n + 49) {
   content-visibility: auto;
-  contain-intrinsic-block-size: auto 11.25rem;
+  /* Content height only: the card's padding and border are added on top. */
+  contain-intrinsic-block-size: auto 8.625rem;
 }
 
-/* Sidebar home mark: the splash G. Hover erases it in the writing direction,
+/* Header home mark: the splash G. Hover erases it in the writing direction,
    then redraws it with a wobble and the splash's orange swash. */
 .g-mark path {
   stroke-dasharray: 1;
@@ -87,141 +95,328 @@
   100% { stroke-dashoffset: 0; opacity: 0; }
 }
 
-.logo-carousel {
-  --logo-size: clamp(2.75rem, 13vw, 4.5rem);
-  --logo-gap: clamp(0.625rem, 2vw, 1.5rem);
-  --logo-natural-step: calc(var(--logo-size) + var(--logo-gap));
+.theme-toggle {
+  view-transition-name: theme-toggle;
+}
 
+.theme-button {
+  background: light-dark(#ffffff, #1f2230);
+  box-shadow: 0 2px 10px light-dark(rgb(15 23 42 / 0.14), transparent);
+
+  > svg {
+    grid-area: 1 / 1;
+  }
+}
+
+.theme-sun {
+  --icon-motion: theme-icon-in 420ms cubic-bezier(0.34, 1.4, 0.64, 1) 160ms backwards;
+
+  @variant dark {
+    --icon-motion: theme-icon-out 220ms ease-in;
+    opacity: 0;
+  }
+}
+
+.theme-moon {
+  --icon-motion: theme-icon-out 220ms ease-in;
+  opacity: 0;
+
+  @variant dark {
+    --icon-motion: theme-icon-in 420ms cubic-bezier(0.34, 1.4, 0.64, 1) 160ms backwards;
+    opacity: 1;
+  }
+}
+
+.theme-stars circle {
+  opacity: 0;
+
+  @variant dark {
+    opacity: var(--glow);
+  }
+}
+
+/* The page crossfades while the live toggle plays its own animation on top. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 450ms;
+}
+
+::view-transition-old(theme-toggle) {
+  display: none;
+}
+
+::view-transition-new(theme-toggle) {
+  animation: none;
+}
+
+.gallery-page > .hero-search {
+  position: sticky;
+  top: 0.75rem;
+  z-index: 10;
+}
+
+.hero-search[data-hidden]:not(:focus-within) {
+  translate: 0 calc(-100% - 2rem);
+  pointer-events: none;
+}
+
+.gradient-text {
+  color: transparent;
+  background: linear-gradient(90deg, #2f86f6, #6d5df8, #a855f7, #6d5df8, #2f86f6) 0 0 / 200% 100%;
+  background-clip: text;
+}
+
+.gradient-border {
+  border: 2px solid transparent;
+  background: linear-gradient(var(--color-surface), var(--color-surface)) padding-box, linear-gradient(90deg, #3b8ff5, #8b5cf6) border-box;
+}
+
+.hero-search {
+  box-shadow: 0 10px 36px light-dark(rgb(79 110 247 / 0.14), rgb(99 102 241 / 0.32));
+}
+
+.hero-search:has(input:focus-visible) {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* The clear button takes the shortcut hint's place once there is text. */
+#search::-webkit-search-cancel-button {
+  display: none;
+}
+
+#search:placeholder-shown + * > .search-clear,
+#search:not(:placeholder-shown) + * > .search-hint {
+  visibility: hidden;
+  opacity: 0;
+  scale: 0.5;
+}
+
+#search:placeholder-shown + * > .search-clear {
+  rotate: -90deg;
+}
+
+/* The headline's blue to violet, dark enough for white text. */
+.landing-action {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(90deg, #2563eb, #6d3df5, #9333ea);
+  box-shadow: 0 10px 28px light-dark(rgb(109 61 245 / 0.3), rgb(109 61 245 / 0.45));
+
+  &:hover {
+    box-shadow: 0 14px 36px light-dark(rgb(109 61 245 / 0.45), rgb(109 61 245 / 0.65));
+  }
+
+  /* Shine that waits outside the left edge. */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.35) 50%, transparent 65%);
+    translate: -100% 0;
+    pointer-events: none;
+  }
+}
+
+.hero-tiles {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: var(--logo-gap);
-  inline-size: calc(5 * var(--logo-size) + 4 * var(--logo-gap));
-  max-inline-size: 100%;
-  justify-self: center;
-
-  @media (width >= 64rem) {
-    --logo-size: clamp(4.5rem, 8vw, 6.5rem);
-  }
-}
-
-.logo-carousel__lane {
-  display: grid;
-  align-content: start;
-  gap: var(--logo-gap);
-}
-
-.logo-carousel__lane a {
-  @apply block self-start rounded-2xl touch-manipulation hover:brightness-110;
-}
-
-.logo-carousel__lane a:focus-visible {
-  outline-offset: -2px;
-}
-
-.logo-carousel__lane img {
+  gap: clamp(0.5rem, 2.5vw, 2.5rem);
+  max-inline-size: 55rem;
   inline-size: 100%;
-  block-size: auto;
-}
+  margin: clamp(2.5rem, 5vw, 4rem) auto 0;
 
-/* Each lane cycles eight links and wraps them outside its visible area. */
-@supports (height: 1cqb) and selector(:has(a:focus-visible)) {
-  @media (prefers-reduced-motion: no-preference) {
-    .logo-carousel {
-      container-type: size;
-      min-block-size: max(calc(5 * var(--logo-natural-step)), 45svh);
-      overflow: clip;
-      mask-image: linear-gradient(to bottom, transparent, black 8% 92%, transparent);
-
-      @media (width >= 64rem) {
-        min-block-size: 28rem;
-      }
-    }
-
-    .logo-carousel:has(a:focus-visible) {
-      overflow: auto;
-      mask-image: none;
-    }
-
-    .logo-carousel__lane {
-      --logo-step: max(var(--logo-natural-step), calc(100cqb / 7));
-
-      grid-auto-rows: var(--logo-step);
-      gap: 0;
-    }
-
-    .logo-carousel:where(:not(:has(a:focus-visible))) .logo-carousel__lane a {
-      animation: logo-carousel-scroll calc(8 * var(--logo-step-time)) linear infinite;
-      animation-delay: calc((var(--logo-slot) - 7 - var(--logo-phase)) * var(--logo-step-time));
-    }
-
-    .logo-carousel__lane:nth-child(1) {
-      --logo-phase: 0.04;
-      --logo-step-time: 6.2s;
-    }
-
-    .logo-carousel__lane:nth-child(2) {
-      --logo-phase: 0.22;
-      --logo-step-time: 5.5s;
-    }
-
-    .logo-carousel__lane:nth-child(3) {
-      --logo-phase: 0.38;
-      --logo-step-time: 6.8s;
-    }
-
-    .logo-carousel__lane:nth-child(4) {
-      --logo-phase: 0.57;
-      --logo-step-time: 5.9s;
-    }
-
-    .logo-carousel__lane:nth-child(5) {
-      --logo-phase: 0.76;
-      --logo-step-time: 6.5s;
-    }
-
-    .logo-carousel__lane a:nth-child(1) { --logo-slot: 0; }
-    .logo-carousel__lane a:nth-child(2) { --logo-slot: 1; }
-    .logo-carousel__lane a:nth-child(3) { --logo-slot: 2; }
-    .logo-carousel__lane a:nth-child(4) { --logo-slot: 3; }
-    .logo-carousel__lane a:nth-child(5) { --logo-slot: 4; }
-    .logo-carousel__lane a:nth-child(6) { --logo-slot: 5; }
-    .logo-carousel__lane a:nth-child(7) { --logo-slot: 6; }
-    .logo-carousel__lane a:nth-child(8) { --logo-slot: 7; }
-
-    @media (hover: hover) {
-      .logo-carousel:hover .logo-carousel__lane a {
-        animation-play-state: paused;
-      }
-    }
-  }
-}
-
-@keyframes logo-carousel-scroll {
-  from {
-    translate: 0 calc((7 - var(--logo-slot)) * var(--logo-step));
+  > li {
+    transform: translateY(var(--drop)) rotate(var(--tilt));
+    z-index: calc(2 - max(var(--slot), -1 * var(--slot)));
   }
 
-  to {
-    translate: 0 calc((-1 - var(--logo-slot)) * var(--logo-step));
+  > :nth-child(1) { --slot: -2; --drop: 12%; --tilt: -14deg; }
+  > :nth-child(2) { --slot: -1; --drop: 2%; --tilt: -7deg; }
+  > :nth-child(3) { --slot: 0; --drop: 0%; --tilt: 0deg; }
+  > :nth-child(4) { --slot: 1; --drop: 2%; --tilt: 7deg; }
+  > :nth-child(5) { --slot: 2; --drop: 12%; --tilt: 14deg; }
+}
+
+/* The radius matches the 60/256 corners drawn in the icon files. */
+.hero-tile {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 23.4%;
+  box-shadow: 0 0 0 1px light-dark(rgb(99 102 241 / 0.12), rgb(165 180 252 / 0.25)), 0 14px 32px light-dark(rgb(79 110 247 / 0.2), rgb(0 0 0 / 0.5));
+}
+
+.chip {
+  @apply inline-flex min-h-11 shrink-0 cursor-pointer touch-manipulation items-center gap-2 rounded-full bg-hover px-5 text-sm font-medium hover:text-accent;
+
+  &[aria-pressed='true'] {
+    @apply bg-[#4a35e8] text-white hover:brightness-110;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .gallery-filters:not(:focus-within) {
+  .theme-button {
+    transition: background-color 400ms ease-out, box-shadow 400ms ease-out, scale 150ms ease-out;
+  }
+
+  .theme-button:active {
+    scale: 0.92;
+  }
+
+  .theme-button[data-animate] > svg {
+    animation: var(--icon-motion);
+  }
+
+  .theme-stars circle {
+    transition: opacity 250ms ease-out;
+
+    @variant dark {
+      transition: opacity 600ms ease-out calc(300ms + var(--star) * 90ms);
+      animation: theme-star-twinkle calc(1.6s + var(--star) * 170ms) ease-in-out infinite alternate;
+    }
+  }
+
+  .hero-search {
     transition: translate 180ms ease-out;
   }
 
-  .landing-action {
-    transition: background-color 150ms ease-out, scale 150ms ease-out;
+  .gradient-text {
+    animation: gradient-text 6s linear infinite;
   }
 
-  .landing-action:active {
-    scale: 0.98;
+  /* The fan-out uses transform and the float uses translate, so they never fight. */
+  .hero-tiles > li {
+    animation:
+      hero-tile-deal 900ms cubic-bezier(0.22, 1.2, 0.36, 1) calc(100ms + max(var(--slot), -1 * var(--slot)) * 70ms) backwards,
+      hero-tile-float 2.8s ease-in-out calc(1.1s + (var(--slot) + 2) * 350ms) infinite alternate;
+  }
+
+  .hero-tiles > li:is(:hover, :focus-within) {
+    animation-play-state: running, paused;
+  }
+
+  .hero-tile {
+    transition: translate 350ms cubic-bezier(0.34, 1.56, 0.64, 1), rotate 350ms cubic-bezier(0.34, 1.56, 0.64, 1), scale 150ms ease-out;
+  }
+
+  /* The list item takes the hover because it stays put while the tile lifts. */
+  .hero-tiles > li:is(:hover, :focus-within) > .hero-tile {
+    translate: 0 -8%;
+    rotate: calc(-1 * var(--tilt));
+  }
+
+  .hero-tile:active {
+    scale: 0.97;
+  }
+
+  .search-clear,
+  .search-hint {
+    transition: opacity 180ms ease-out, visibility 180ms, scale 300ms cubic-bezier(0.34, 1.56, 0.64, 1), rotate 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .search-clear > svg {
+    transition: rotate 300ms cubic-bezier(0.34, 1.56, 0.64, 1), scale 150ms ease-out;
+  }
+
+  .search-clear:is(:hover, :focus-visible) > svg {
+    rotate: 90deg;
+  }
+
+  .search-clear:active > svg {
+    scale: 0.85;
+  }
+
+  .landing-action {
+    transition: translate 250ms ease-out, scale 150ms ease-out, box-shadow 250ms ease-out;
+    animation: landing-action-in 600ms cubic-bezier(0.22, 1, 0.36, 1) 500ms backwards;
+
+    /* One shine after the entrance, so touch screens see it too. */
+    &::after {
+      animation: landing-action-shine 900ms ease-in-out 1.4s;
+    }
+
+    &:is(:hover, :focus-visible) {
+      translate: 0 -2px;
+    }
+
+    /* Only the way in is animated, so the shine never runs backwards. */
+    &:is(:hover, :focus-visible)::after {
+      translate: 100% 0;
+      transition: translate 700ms ease-out;
+    }
+
+    &:active {
+      scale: 0.97;
+    }
+  }
+
+  .landing-arrow {
+    transition: translate 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .landing-action:is(:hover, :focus-visible) > .landing-arrow {
+    translate: 5px 0;
+  }
+
+  .chip {
+    transition: background-color 150ms ease-out, color 150ms ease-out, scale 150ms ease-out;
+  }
+
+  .chip:active {
+    scale: 0.97;
+  }
+
+  .icon-card {
+    transition: opacity 150ms ease-out, border-color 150ms ease-out;
+
+    @starting-style {
+      opacity: 0;
+    }
   }
 
   .icon-copy-check {
     animation: icon-copy-check 1s ease-out both;
   }
+}
+
+/* Both icons keep turning clockwise, whichever way the theme switches. */
+@keyframes theme-icon-in {
+  from { opacity: 0; transform: rotate(-90deg) scale(0.4); }
+}
+
+@keyframes theme-icon-out {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: rotate(80deg) scale(0.5); }
+}
+
+@keyframes theme-star-twinkle {
+  to { fill-opacity: 0.3; }
+}
+
+/* 200% of a double-width background moves it by exactly one repeat. */
+@keyframes gradient-text {
+  from { background-position: 200% 0; }
+  to { background-position: 0 0; }
+}
+
+@keyframes landing-action-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.96); }
+}
+
+@keyframes landing-action-shine {
+  to { translate: 100% 0; }
+}
+
+/* Tiles start stacked behind the center one. */
+@keyframes hero-tile-deal {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--slot) * -115%)) translateY(20%) scale(0.7);
+  }
+}
+
+@keyframes hero-tile-float {
+  to { translate: 0 -7%; }
 }
 
 @keyframes icon-copy-check {

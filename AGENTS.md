@@ -1,10 +1,10 @@
 # Skill Icons
 
-Sen UI's Skill Icons: a static SVG icon library at https://skill.sen-ui.com. The landing page is `index.html` (plain HTML, no JavaScript). The gallery at `/icons/` is `icons/index.html` plus the React app in `src/`.
+Sen UI's Skill Icons: a static SVG icon library at https://skill.sen-ui.com. The landing page is `index.html`. The gallery at `/icons/` is `icons/index.html` plus the React app in `src/`. Both pages share the HTML in `src/partials/` (included at build time by `vite.config.ts`) and the script `src/page.ts`.
 
 ## Guardrails
 
-- **Published URLs are permanent.** People embed `/icons/{slug}.svg` in READMEs, on both `skill.sen-ui.com` and the older `dev-skill-icons.geryenkohawsen.workers.dev`. Keep every existing slug, the Worker name in `wrangler.jsonc`, and `workers_dev: true`.
+- **Published URLs are permanent.** People embed `/icons/{slug}.svg` in READMEs, on both `skill.sen-ui.com` and the older `dev-skill-icons.geryenkohawsen.workers.dev`. Keep every existing slug, the gallery page at `/icons/`, the Worker name in `wrangler.jsonc`, and `workers_dev: true`.
 - **Pushing to `main` deploys to production.** Get the user's approval before each push or deploy.
 - **Stay static and $0/month** on Cloudflare Workers Static Assets: everything is built to `dist/`, with no Worker code, SSR, backend, database, object storage, or dynamic image generation.
 - Check current Cloudflare documentation before changing routing, caching, or deployment settings.

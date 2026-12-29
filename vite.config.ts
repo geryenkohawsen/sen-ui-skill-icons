@@ -1,4 +1,4 @@
-import { cpSync } from 'node:fs'
+import { cpSync, readFileSync } from 'node:fs'
 import { relative, resolve } from 'node:path'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
@@ -17,6 +17,14 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    {
+      name: 'html-partials',
+      transformIndexHtml: {
+        order: 'pre',
+        handler: (html) => html.replace(/<!-- include (\w+) -->/g, (_, name: string) =>
+          readFileSync(resolve(import.meta.dirname, `src/partials/${name}.html`), 'utf8')),
+      },
+    },
     {
       name: 'copy-public-assets',
       apply: 'build',

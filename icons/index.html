@@ -5,9 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Sen UI's Skill Icons is a community-maintained SVG icon library for developers." />
     <title>Icon Gallery | Sen UI's Skill Icons</title>
+    <!-- include head -->
   </head>
   <body>
-    <div id="root"></div>
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-2 focus:z-20 focus:rounded-lg focus:bg-surface focus:px-3 focus:py-2">Skip to content</a>
+    <div class="relative isolate overflow-clip">
+      <div class="mx-auto flex min-h-dvh max-w-[92rem] flex-col px-4 sm:px-8">
+        <!-- include header -->
+
+        <main id="main-content" tabindex="-1" class="gallery-page flex-1 pt-4 pb-14">
+          <!-- include search -->
+          <div id="gallery-root" class="mt-10 min-h-dvh"></div>
+        </main>
+
+        <!-- include footer -->
+      </div>
+    </div>
+    <script type="module" src="/src/page.ts"></script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
