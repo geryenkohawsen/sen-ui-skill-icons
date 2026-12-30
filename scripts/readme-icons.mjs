@@ -13,7 +13,7 @@ function row({ slug, name, hasLight, hasColor }) {
     ...(hasLight ? [`[Light](${site}/icons/${slug}-light.svg)`] : []),
     ...(hasColor ? [`[Color](${site}/icons/${slug}-color.svg)`] : []),
   ]
-  return `| <img src="./public/icons/${slug}.svg" width="40" height="40" alt="${name}"> | ${name} | \`${slug}\` | ${variants.join(' · ')} |`
+  return `| <img src="./public/icons/${slug}${hasColor ? '-color' : ''}.svg" width="40" height="40" alt="${name}"> | ${name} | \`${slug}\` | ${variants.join(' · ')} |`
 }
 
 const categories = [...new Set(icons.map((icon) => icon.category))].sort()
