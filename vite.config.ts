@@ -2,7 +2,7 @@ import { cpSync, readFileSync } from 'node:fs'
 import { relative, resolve } from 'node:path'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { defineConfig, runnerImport } from 'vite'
 
 const publicDir = resolve(import.meta.dirname, 'public')
 const reviewFolders = new Set(['work', 'review'])
@@ -23,6 +23,18 @@ export default defineConfig({
         order: 'pre',
         handler: (html) => html.replace(/<!-- include (\w+) -->/g, (_, name: string) =>
           readFileSync(resolve(import.meta.dirname, `src/partials/${name}.html`), 'utf8')),
+      },
+    },
+    {
+      // Puts every icon name in the HTML, so crawlers can read the gallery without running JavaScript.
+      name: 'prerender-gallery',
+      transformIndexHtml: {
+        order: 'post',
+        async handler(html) {
+          if (!html.includes('<!-- gallery -->')) return
+          const { module } = await runnerImport<{ renderGallery: () => string }>(resolve(import.meta.dirname, 'src/prerender.tsx'))
+          return html.replace('<!-- gallery -->', module.renderGallery)
+        },
       },
     },
     {

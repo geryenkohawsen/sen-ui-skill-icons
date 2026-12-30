@@ -1,4 +1,4 @@
-import { memo, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
+import { memo, useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Button } from './components/controls'
 import { IconCard } from './IconCard'
 import { icons } from './icons'
@@ -29,8 +29,9 @@ const searchableIcons = galleryIcons.map((icon) => ({
 const GalleryIconCard = memo(IconCard)
 
 // The search is static HTML in src/partials/search.html, so it paints before this script loads.
-const searchForm = document.querySelector<HTMLFormElement>('#search-form')!
-const searchInput = document.querySelector<HTMLInputElement>('#search')!
+// There is no document while the build renders this page, and nothing uses these until the browser does.
+const searchForm = globalThis.document?.querySelector('#search-form') as HTMLFormElement
+const searchInput = globalThis.document?.querySelector('#search') as HTMLInputElement
 
 function replaceSearchQuery(value: string) {
   const url = new URL(window.location.href)
@@ -41,7 +42,7 @@ function replaceSearchQuery(value: string) {
 }
 
 function App() {
-  const [query, setQuery] = useState(() => searchInput.value || (new URLSearchParams(window.location.search).get('q') ?? ''))
+  const [query, setQuery] = useState('')
   const [category, setCategory] = useState('')
   const [toast, setToast] = useState('')
   const lastToast = useRef('')
@@ -56,8 +57,8 @@ function App() {
       .filter(({ icon, text }) => (!category || category === icon.category) && terms.every((term) => text.includes(term)))
       .map(({ icon }) => icon)
   }, [query, category])
-  // The first cards paint alone. The rest follow at once so the browser's find in page can reach every icon.
-  const allPainted = useDeferredValue(results, []) === results
+  // After a filter changes, the first cards paint alone. The rest follow at once so the browser's find in page can reach every icon.
+  const allPainted = useDeferredValue(results) === results
   const visibleIcons = allPainted ? results : results.slice(0, firstPaintCount)
 
   function showGallery(behavior: ScrollBehavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth') {
@@ -75,6 +76,13 @@ function App() {
     const announcement = lastToast.current === message ? `${message}\u00a0` : message
     lastToast.current = announcement
     setToast(announcement)
+  }, [])
+
+  // The built HTML lists every icon, so apply an existing search before the browser paints the hydrated page.
+  useLayoutEffect(() => {
+    // oxlint-disable-next-line react/set-state-in-effect -- the first render must match the built HTML
+    setQuery(searchInput.value || (new URLSearchParams(window.location.search).get('q') ?? ''))
+    delete document.documentElement.dataset.searching
   }, [])
 
   useEffect(() => {

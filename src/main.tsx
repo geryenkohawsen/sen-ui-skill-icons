@@ -1,8 +1,9 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { hydrateRoot } from 'react-dom/client'
 import App from './App.tsx'
 
-createRoot(document.getElementById('gallery-root')!).render(
+hydrateRoot(
+  document.getElementById('gallery-root')!,
   <StrictMode>
     <App />
   </StrictMode>,

@@ -15,7 +15,11 @@
 
         <main id="main-content" tabindex="-1" class="gallery-page flex-1 pt-4 pb-14">
           <!-- include search -->
-          <div id="gallery-root" class="mt-10 min-h-dvh"></div>
+          <script>
+            // Hides the full list until the gallery applies the search in the URL.
+            if (new URLSearchParams(location.search).get('q')) document.documentElement.dataset.searching = ''
+          </script>
+          <div id="gallery-root" class="mt-10 min-h-dvh"><!-- gallery --></div>
         </main>
 
         <!-- include footer -->

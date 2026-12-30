@@ -39,6 +39,10 @@
   }
 }
 
+[data-searching] #gallery-root {
+  visibility: hidden;
+}
+
 /* Header home mark: the splash G. Hover erases it in the writing direction,
    then redraws it with a wobble and the splash's orange swash. */
 .g-mark path {
