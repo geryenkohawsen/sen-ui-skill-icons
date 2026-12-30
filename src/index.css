@@ -216,6 +216,32 @@
   }
 }
 
+.landing-guide {
+  h2 {
+    @apply text-2xl font-bold tracking-tight text-balance sm:text-3xl;
+  }
+
+  h3 {
+    @apply mt-8 text-lg font-semibold;
+  }
+
+  p, li {
+    @apply text-base/relaxed text-muted;
+  }
+
+  p {
+    @apply mt-2;
+  }
+
+  a {
+    @apply font-medium text-accent underline underline-offset-4;
+  }
+
+  :is(p, li) > code {
+    @apply rounded bg-hover px-1.5 py-0.5 text-sm whitespace-nowrap text-ink;
+  }
+}
+
 .hero-tiles {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));

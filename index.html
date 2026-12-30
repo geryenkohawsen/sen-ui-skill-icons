@@ -3,10 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Sen UI's Skill Icons: free SVG tech icons for your GitHub README or portfolio. Pick an icon, copy its URL, and paste it in." />
-    <title>Sen UI's Skill Icons | SVG icons for READMEs and portfolios</title>
+    <meta name="description" content="Add tech icons to your GitHub README or portfolio with Sen UI's Skill Icons: 270+ free SVG icons in dark, light, and brand colors. Copy a URL and paste it in." />
+    <title>Sen UI's Skill Icons | Free SVG icons for GitHub READMEs</title>
+    <link rel="canonical" href="https://skill.sen-ui.com/" />
+    <meta property="og:title" content="Sen UI's Skill Icons | Free SVG icons for GitHub READMEs" />
+    <meta property="og:description" content="Add tech icons to your GitHub README or portfolio with Sen UI's Skill Icons: 270+ free SVG icons in dark, light, and brand colors. Copy a URL and paste it in." />
+    <meta property="og:url" content="https://skill.sen-ui.com/" />
     <meta name="google-site-verification" content="GgHhT3QlOPpc7OlkonppJ6mIGWv-COm9jX8KemYk7eI" />
     <!-- include head -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Skill Icons",
+        "alternateName": "Sen UI's Skill Icons",
+        "url": "https://skill.sen-ui.com/",
+        "publisher": { "@type": "Organization", "name": "Sen UI", "url": "https://www.sen-ui.com/" }
+      }
+    </script>
   </head>
   <body>
     <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-2 focus:z-10 focus:rounded-lg focus:bg-surface focus:px-3 focus:py-2">Skip to content</a>
@@ -79,6 +93,32 @@
             Find your stack in 270+ icons
             <svg class="landing-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7" /></svg>
           </a>
+
+          <div class="landing-guide mx-auto mt-28 max-w-3xl text-start sm:mt-36">
+            <section aria-labelledby="how-to">
+              <h2 id="how-to">How to add tech icons to your GitHub README</h2>
+              <ol class="mt-4 list-decimal space-y-2 ps-6">
+                <li>Find an icon in the <a href="/icons/">gallery</a> and select it to copy its SVG URL.</li>
+                <li>Paste the URL into an image tag in your README, like the example below.</li>
+                <li>Change <code>width</code> and <code>height</code> to any size. SVG icons stay sharp.</li>
+              </ol>
+              <pre class="mt-5 rounded-2xl border border-line bg-surface p-5 text-sm/relaxed break-words whitespace-pre-wrap text-ink"><code>&lt;img src="https://skill.sen-ui.com/icons/react.svg" width="48" height="48" alt="React"&gt;
+&lt;img src="https://skill.sen-ui.com/icons/typescript.svg" width="48" height="48" alt="TypeScript"&gt;
+&lt;img src="https://skill.sen-ui.com/icons/docker.svg" width="48" height="48" alt="Docker"&gt;</code></pre>
+            </section>
+
+            <section aria-labelledby="questions" class="mt-16">
+              <h2 id="questions">Common questions</h2>
+              <h3>What is Skill Icons?</h3>
+              <p>Sen UI's Skill Icons is a free library of 270+ SVG icons for programming languages, frameworks, cloud services, and developer tools. Each icon has its own URL, so you can use it in a GitHub README, portfolio, or website without downloading anything.</p>
+              <h3>Are the icons free to use?</h3>
+              <p>Yes, the library is free. It builds on <a href="https://github.com/tandpfun/skill-icons">Skill Icons by tandpfun</a>, shared under the <a href="/skill-icons-license.txt">MIT license</a>. Logos belong to their owners, and some have their own terms, so check the <a href="https://github.com/geryenkohawsen/sen-ui-skill-icons/blob/main/docs/attribution/README.md">icon credits</a> for your use.</p>
+              <h3>Are there light and dark versions?</h3>
+              <p>Many icons have both. The default is usually dark, such as <code>react.svg</code>. Where available, add <code>-light</code> or <code>-color</code> to the name for a light or brand-color version, such as <code>react-light.svg</code>.</p>
+              <h3>What if an icon is missing?</h3>
+              <p><a href="https://github.com/geryenkohawsen/sen-ui-skill-icons/issues">Request it on GitHub</a> with the name of the tool and a link to its official logo.</p>
+            </section>
+          </div>
         </main>
 
       <!-- include footer -->
