@@ -1,6 +1,6 @@
 # Skill Icons
 
-Sen UI's Skill Icons: a static SVG icon library at https://skill.sen-ui.com. The landing page is `index.html`. The gallery at `/icons/` is `icons/index.html` plus the React app in `src/`. The build renders that app into the page's HTML (`src/prerender.tsx`) so crawlers can read every icon name, so its first render must not depend on the browser. Both pages share the HTML in `src/partials/` (included at build time by `vite.config.ts`) and the script `src/page.ts`.
+Sen UI's Skill Icons: a static SVG icon library at https://skill.sen-ui.com. The icons are for any developer project (websites, apps, docs, portfolios, READMEs), so never describe them as README-only. The landing page is `index.html`. The gallery at `/icons/` is `icons/index.html` plus the React app in `src/`. The build renders that app into the page's HTML (`src/prerender.tsx`) so crawlers can read every icon name, so its first render must not depend on the browser. Both pages share the HTML in `src/partials/` (included at build time by `vite.config.ts`) and the script `src/page.ts`.
 
 ## Guardrails
 

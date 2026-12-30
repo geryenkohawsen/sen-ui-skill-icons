@@ -1,6 +1,6 @@
 # Skill Icons
 
-Sen UI’s Skill Icons is a free SVG icon library for GitHub READMEs and developer portfolios. Copy an icon’s URL from the gallery and embed it directly.
+Sen UI’s Skill Icons is a free SVG icon library for developers. Use the icons in websites, apps, documentation, portfolios, and GitHub READMEs. Copy an icon’s URL from the gallery and embed it directly, or save the SVG to your project.
 
 [Browse icons](https://skill.sen-ui.com/icons/) · [All icons](#all-icons) · [Request an icon](https://github.com/geryenkohawsen/sen-ui-skill-icons/issues) · [Attribution](#attribution)
 
@@ -16,14 +16,14 @@ Sen UI’s Skill Icons is a free SVG icon library for GitHub READMEs and develop
 
 1. Search by name or filter by category in the [gallery](https://skill.sen-ui.com/icons/).
 2. Click an icon preview to copy the SVG URL for that variant.
-3. Paste the URL into your README or portfolio using one of the examples below.
+3. Paste the URL into your project or README using one of the examples below. To host the icon yourself, open the URL and save the SVG file.
 
 ## Example
 
-Paste this into a GitHub README to display a 48 px React icon.
+Paste this into a web page or GitHub README to display a 48 px React icon.
 
 ```html
-<img src="https://skill.sen-ui.com/icons/react.svg" width="48" height="48" alt="React">
+<img src="https://skill.sen-ui.com/icons/react.svg" width="48" height="48" alt="React" />
 ```
 
 For Markdown, this version displays the icon and links it to the gallery.
