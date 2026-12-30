@@ -116,6 +116,7 @@ const catalog: Record<string, readonly Omit<Icon, 'category'>[]> = {
     { slug: "threejs", name: "Three.js", hasLight: true },
     { slug: "vuejs", name: "Vue.js", hasLight: true, aliases: ["vue"] },
     { slug: "vuetify", name: "Vuetify", hasLight: true },
+    { slug: "wails", name: "Wails", hasLight: true, hasColor: true },
     { slug: "webassembly", name: "WebAssembly", aliases: ["wasm"] },
     { slug: "webflow", name: "Webflow" },
     { slug: "windicss", name: "Windi CSS", hasLight: true, hasColor: true, aliases: ["windi"] },
