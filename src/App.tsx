@@ -32,6 +32,14 @@ const GalleryIconCard = memo(IconCard)
 const searchForm = document.querySelector<HTMLFormElement>('#search-form')!
 const searchInput = document.querySelector<HTMLInputElement>('#search')!
 
+function replaceSearchQuery(value: string) {
+  const url = new URL(window.location.href)
+  const query = value.trim()
+  if (query) url.searchParams.set('q', query)
+  else url.searchParams.delete('q')
+  if (url.href !== window.location.href) window.history.replaceState(window.history.state, '', url)
+}
+
 function App() {
   const [query, setQuery] = useState(() => searchInput.value || (new URLSearchParams(window.location.search).get('q') ?? ''))
   const [category, setCategory] = useState('')
@@ -39,6 +47,7 @@ function App() {
   const lastToast = useRef('')
   const galleryHeading = useRef<HTMLHeadingElement>(null)
   const resultsSummary = useRef<HTMLParagraphElement>(null)
+  const queryTimeout = useRef<number>(undefined)
   const results = useMemo(() => {
     if (!query.trim() && !category) return galleryIcons
 
@@ -71,13 +80,9 @@ function App() {
   useEffect(() => {
     searchInput.value = query
 
-    // Keeps reloads and shared links on the same results. Waits for a pause because browsers rate-limit history updates.
-    const timeout = window.setTimeout(() => {
-      const url = new URL(window.location.href)
-      if (query.trim()) url.searchParams.set('q', query.trim())
-      else url.searchParams.delete('q')
-      if (url.href !== window.location.href) window.history.replaceState(null, '', url)
-    }, 250)
+    // Browsers rate-limit history updates, so wait for a pause while the user types.
+    const timeout = window.setTimeout(() => replaceSearchQuery(query), 250)
+    queryTimeout.current = timeout
     return () => window.clearTimeout(timeout)
   }, [query])
 
@@ -95,6 +100,10 @@ function App() {
     }, options)
     searchForm.addEventListener('submit', (event) => {
       event.preventDefault()
+      window.clearTimeout(queryTimeout.current)
+      const submittedQuery = searchInput.value
+      setQuery(submittedQuery)
+      replaceSearchQuery(submittedQuery)
       showGallery()
     }, options)
 
