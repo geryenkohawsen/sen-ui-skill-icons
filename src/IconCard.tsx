@@ -1,6 +1,30 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Button } from './components/controls'
 import type { Icon } from './icons'
+
+const previewVisibility = new WeakMap<Element, (visible: boolean) => void>()
+let previewObserver: IntersectionObserver | undefined
+
+function observePreview(card: HTMLLIElement, setVisible: (visible: boolean) => void) {
+  if (typeof IntersectionObserver === 'undefined') {
+    setVisible(true)
+    return
+  }
+
+  previewObserver ??= new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      previewVisibility.get(entry.target)?.(entry.isIntersecting)
+    }
+  }, { rootMargin: '400px 0px' })
+  const observer = previewObserver
+  previewVisibility.set(card, setVisible)
+  observer.observe(card)
+
+  return () => {
+    observer.unobserve(card)
+    previewVisibility.delete(card)
+  }
+}
 
 function IconPreview({ path, label, onCopy }: { path: string; label: string; onCopy: (path: string) => Promise<boolean> }) {
   const [confirmation, setConfirmation] = useState<number | null>(null)
@@ -41,8 +65,15 @@ function IconPreview({ path, label, onCopy }: { path: string; label: string; onC
   )
 }
 
-export function IconCard({ icon, onAction }: { icon: Icon; onAction: (message: string) => void }) {
+export function IconCard({ icon, initialPreview, onAction }: { icon: Icon; initialPreview: boolean; onAction: (message: string) => void }) {
   const [fallbackText, setFallbackText] = useState('')
+  const [nearViewport, setNearViewport] = useState(false)
+  const [hasFocus, setHasFocus] = useState(false)
+  const cardRef = useCallback((card: HTMLLIElement | null) => {
+    if (card && !initialPreview) return observePreview(card, setNearViewport)
+  }, [initialPreview])
+  const showPreviews = initialPreview || nearViewport || hasFocus
+  const headingId = `icon-${icon.slug}`
   const path = `/icons/${icon.slug}.svg`
 
   async function copyUrl(previewPath: string) {
@@ -59,22 +90,32 @@ export function IconCard({ icon, onAction }: { icon: Icon; onAction: (message: s
     }
   }
 
-  const variants = [
+  // Titles stay in the document for native Find while preview controls wait.
+  const variants = showPreviews ? [
     ...(icon.hasLight ? [{ path: `/icons/${icon.slug}-light.svg`, label: `${icon.name} (light)` }] : []),
     { path, label: icon.hasLight || icon.hasColor ? `${icon.name} (dark)` : icon.name },
     ...(icon.hasColor ? [{ path: `/icons/${icon.slug}-color.svg`, label: `${icon.name} (color)` }] : []),
-  ]
+  ] : []
 
   return (
-    <li className="icon-card min-w-0 rounded-2xl border border-line bg-surface p-4 hover:border-accent/50">
-      <div className="grid grid-cols-3 gap-3">
+    <li
+      ref={cardRef}
+      tabIndex={showPreviews ? -1 : 0}
+      aria-labelledby={headingId}
+      onFocus={() => setHasFocus(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setHasFocus(false)
+      }}
+      className="icon-card min-w-0 rounded-2xl border border-line bg-surface p-4 hover:border-accent/50"
+    >
+      <div className="grid min-h-20 grid-cols-3 gap-3">
         {variants.map((variant) => (
           <IconPreview key={variant.path} path={variant.path} label={variant.label} onCopy={copyUrl} />
         ))}
       </div>
 
       <div className="px-1 pt-3">
-        <h2 className="text-lg/6 font-bold tracking-tight">{icon.name}</h2>
+        <h2 id={headingId} className="text-lg/6 font-bold tracking-tight">{icon.name}</h2>
         <p className="mt-0.5 text-sm text-muted">{icon.category}</p>
         {fallbackText && (
           <input

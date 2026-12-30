@@ -1,4 +1,4 @@
-import { memo, useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Button } from './components/controls'
 import { IconCard } from './IconCard'
 import { icons } from './icons'
@@ -21,7 +21,7 @@ const galleryIcons = [
   ...featured.flatMap((slug) => icons.filter((icon) => icon.slug === slug)),
   ...icons.filter((icon) => !featured.includes(icon.slug)),
 ]
-const firstPaintCount = 48
+const initialPreviewCount = 8
 const searchableIcons = galleryIcons.map((icon) => ({
   icon,
   text: [icon.name, icon.slug, icon.category, ...(icon.aliases ?? [])].join(' ').toLowerCase(),
@@ -57,9 +57,6 @@ function App() {
       .filter(({ icon, text }) => (!category || category === icon.category) && terms.every((term) => text.includes(term)))
       .map(({ icon }) => icon)
   }, [query, category])
-  // After a filter changes, the first cards paint alone. The rest follow at once so the browser's find in page can reach every icon.
-  const allPainted = useDeferredValue(results) === results
-  const visibleIcons = allPainted ? results : results.slice(0, firstPaintCount)
 
   function showGallery(behavior: ScrollBehavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth') {
     galleryHeading.current?.focus({ preventScroll: true })
@@ -187,7 +184,9 @@ function App() {
         </div>
         {results.length > 0 ? (
           <ul role="list" aria-label="Icons" className="grid items-start gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
-            {visibleIcons.map((icon) => <GalleryIconCard key={icon.slug} icon={icon} onAction={showToast} />)}
+            {results.map((icon, index) => (
+              <GalleryIconCard key={icon.slug} icon={icon} initialPreview={index < initialPreviewCount} onAction={showToast} />
+            ))}
           </ul>
         ) : (
           <div className="rounded-2xl border border-line bg-surface p-6">
