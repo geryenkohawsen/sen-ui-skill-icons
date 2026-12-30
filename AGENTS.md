@@ -13,6 +13,7 @@ Sen UI's Skill Icons: a static SVG icon library at https://skill.sen-ui.com. The
 
 - Prefer semantic HTML, native browser features, and existing dependencies.
 - The title is "Skill Icons". In descriptions and page titles, use "Sen UI's Skill Icons". Write the brand as "Sen UI".
+- In the HTML pages, write `{{iconCount}}` instead of a number like "270+". The build fills it in from the catalog.
 - Use root-relative paths for site assets. Unknown URLs return a real 404.
 - If you add pages for individual icons, generate them as HTML at build time with unique titles and descriptions, and keep the SVG URLs unchanged.
 
@@ -35,8 +36,8 @@ Dark is the default variant (`{slug}.svg`). The light variant is `{slug}-light.s
 6. **Publish the files.** Copy the previews to `public/icons/{slug}.svg`, `public/icons/{slug}-light.svg`, and (if created) `public/icons/{slug}-color.svg`.
 7. **Register it.** Add `{ slug, name, hasLight: true, hasColor: true, aliases }` to the best-fitting category in `src/icons.ts`. Omit `hasLight` without a light variant, `hasColor` without a color variant, and `aliases` unless people search by another name.
 8. **List it in the README.** Run `npm run icon:list` to rebuild the [All icons](README.md#all-icons) section from `src/icons.ts`, and commit the README with the icon. Do this for every new, renamed, or removed catalog entry, and never edit that section by hand. `npm run lint` fails when it is out of date.
-9. **Credit it.** Add an entry to the [attribution README](docs/attribution/README.md), in alphabetical order, with the details from step 1.
-10. **Check that files and catalog match.** Run `npm run build`. It fails if a registered SVG is missing or a public SVG is unregistered.
+9. **Credit it.** Add an entry to the [attribution README](docs/attribution/README.md), in alphabetical order, with the details from step 1. Write the slug in backticks, such as `{slug}`.
+10. **Check files, catalog, and credits.** Run `npm run build`. It fails if a registered SVG is missing, a public SVG is unregistered, or an icon has no credit.
 
 `public/work/` and `public/review/` are local scratch folders. Stage icon files by name so these stay out of commits.
 

@@ -3,10 +3,13 @@ import { dirname, extname, relative, resolve } from 'node:path'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, runnerImport } from 'vite'
+import { icons } from './src/icons.ts'
 
 const site = 'https://skill.sen-ui.com'
 const publicDir = resolve(import.meta.dirname, 'public')
 const partialsDir = resolve(import.meta.dirname, 'src/partials')
+// Rounded down to the nearest ten, such as "270+" for 276 icons.
+const iconCount = `${Math.floor(icons.length / 10) * 10}+`
 const reviewFolders = new Set(['work', 'review'])
 
 // https://vite.dev/config/
@@ -24,7 +27,7 @@ export default defineConfig({
       transformIndexHtml: {
         order: 'pre',
         handler: (html) => html.replace(/<!-- include (\w+) -->/g, (_, name: string) =>
-          readFileSync(resolve(partialsDir, `${name}.html`), 'utf8')),
+          readFileSync(resolve(partialsDir, `${name}.html`), 'utf8')).replaceAll('{{iconCount}}', iconCount),
       },
       handleHotUpdate({ file, server }) {
         if (dirname(file) !== partialsDir || extname(file) !== '.html') return
