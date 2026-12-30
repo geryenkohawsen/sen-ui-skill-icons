@@ -34,22 +34,23 @@ Dark is the default variant (`{slug}.svg`). The light variant is `{slug}-light.s
 5. **Look at each preview** in `public/review/` as a rendered image. It is ready when the logo is complete, centered, and clear at 48px.
 6. **Publish the files.** Copy the previews to `public/icons/{slug}.svg`, `public/icons/{slug}-light.svg`, and (if created) `public/icons/{slug}-color.svg`.
 7. **Register it.** Add `{ slug, name, hasLight: true, hasColor: true, aliases }` to the best-fitting category in `src/icons.ts`. Omit `hasLight` without a light variant, `hasColor` without a color variant, and `aliases` unless people search by another name.
-8. **Credit it.** Add an entry to the [attribution README](docs/attribution/README.md), in alphabetical order, with the details from step 1.
-9. **Check that files and catalog match.** Both lists must be empty:
+8. **List it in the README.** Run `npm run icon:list` to rebuild the [All icons](README.md#all-icons) section from `src/icons.ts`, and commit the README with the icon. Do this for every new, renamed, or removed catalog entry, and never edit that section by hand. `npm run lint` fails when it is out of date.
+9. **Credit it.** Add an entry to the [attribution README](docs/attribution/README.md), in alphabetical order, with the details from step 1.
+10. **Check that files and catalog match.** Both lists must be empty:
 
-   ```sh
-   node --input-type=module -e "
-   import { readdirSync } from 'node:fs'
-   import { icons } from './src/icons.ts'
-   const listed = icons.flatMap((i) => [
-     i.slug + '.svg',
-     ...(i.hasLight ? [i.slug + '-light.svg'] : []),
-     ...(i.hasColor ? [i.slug + '-color.svg'] : []),
-   ])
-   const files = readdirSync('public/icons')
-   console.log('missing files:', listed.filter((f) => !files.includes(f)))
-   console.log('not in catalog:', files.filter((f) => !listed.includes(f)))"
-   ```
+    ```sh
+    node --input-type=module -e "
+    import { readdirSync } from 'node:fs'
+    import { icons } from './src/icons.ts'
+    const listed = icons.flatMap((i) => [
+      i.slug + '.svg',
+      ...(i.hasLight ? [i.slug + '-light.svg'] : []),
+      ...(i.hasColor ? [i.slug + '-color.svg'] : []),
+    ])
+    const files = readdirSync('public/icons')
+    console.log('missing files:', listed.filter((f) => !files.includes(f)))
+    console.log('not in catalog:', files.filter((f) => !listed.includes(f)))"
+    ```
 
 `public/work/` and `public/review/` are local scratch folders. Stage icon files by name so these stay out of commits.
 
