@@ -1,9 +1,10 @@
-import { cpSync, readFileSync } from 'node:fs'
+import { cpSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, extname, relative, resolve } from 'node:path'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, runnerImport } from 'vite'
 
+const site = 'https://skill.sen-ui.com'
 const publicDir = resolve(import.meta.dirname, 'public')
 const partialsDir = resolve(import.meta.dirname, 'src/partials')
 const reviewFolders = new Set(['work', 'review'])
@@ -52,6 +53,26 @@ export default defineConfig({
           recursive: true,
           filter: (source) => !reviewFolders.has(relative(publicDir, source)),
         })
+      },
+    },
+    {
+      // Lists every SVG, because the gallery page only loads the icons near the viewport.
+      name: 'sitemap',
+      apply: 'build',
+      writeBundle({ dir }) {
+        if (!dir) throw new Error('A build output directory is required.')
+        const images = readdirSync(resolve(publicDir, 'icons'))
+          .filter((file) => file.endsWith('.svg'))
+          .sort()
+          .map((file) => `    <image:image><image:loc>${site}/icons/${file}</image:loc></image:image>\n`)
+        writeFileSync(resolve(dir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>${site}/</loc></url>
+  <url>
+    <loc>${site}/icons/</loc>
+${images.join('')}  </url>
+</urlset>
+`)
       },
     },
   ],

@@ -149,10 +149,15 @@ function App() {
   return (
     <>
       <section aria-labelledby="gallery">
-        <div className="flex flex-col gap-5 xl:flex-row xl:items-center xl:justify-between">
-          <h1 id="gallery" ref={galleryHeading} tabIndex={-1} className="shrink-0 text-3xl font-bold tracking-tight outline-none sm:text-4xl">
-            Icon Gallery
-          </h1>
+        <div className="flex flex-col gap-5">
+          <div>
+            <h1 id="gallery" ref={galleryHeading} tabIndex={-1} className="text-3xl font-bold tracking-tight outline-none sm:text-4xl">
+              SVG Tech Icon Gallery
+            </h1>
+            <p className="mt-3 text-muted">
+              Free SVG icons for programming languages, frameworks, cloud services, and developer tools. Use them in websites, apps, docs, and READMEs.
+            </p>
+          </div>
           <div role="group" aria-label="Filter by category" className="-mx-4 flex gap-2.5 overflow-x-auto px-4 py-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
             {['', ...categories].map((name) => (
               <button
