@@ -1,10 +1,11 @@
 import { cpSync, readFileSync } from 'node:fs'
-import { relative, resolve } from 'node:path'
+import { dirname, extname, relative, resolve } from 'node:path'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, runnerImport } from 'vite'
 
 const publicDir = resolve(import.meta.dirname, 'public')
+const partialsDir = resolve(import.meta.dirname, 'src/partials')
 const reviewFolders = new Set(['work', 'review'])
 
 // https://vite.dev/config/
@@ -22,7 +23,12 @@ export default defineConfig({
       transformIndexHtml: {
         order: 'pre',
         handler: (html) => html.replace(/<!-- include (\w+) -->/g, (_, name: string) =>
-          readFileSync(resolve(import.meta.dirname, `src/partials/${name}.html`), 'utf8')),
+          readFileSync(resolve(partialsDir, `${name}.html`), 'utf8')),
+      },
+      handleHotUpdate({ file, server }) {
+        if (dirname(file) !== partialsDir || extname(file) !== '.html') return
+        server.ws.send({ type: 'full-reload', path: '*' })
+        return []
       },
     },
     {

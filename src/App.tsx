@@ -1,5 +1,4 @@
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { Button } from './components/controls'
 import { IconCard } from './IconCard'
 import { icons } from './icons'
 
@@ -156,7 +155,8 @@ function App() {
           </h1>
           <div role="group" aria-label="Filter by category" className="-mx-4 flex gap-2.5 overflow-x-auto px-4 py-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
             {['', ...categories].map((name) => (
-              <Button
+              <button
+                type="button"
                 key={name}
                 className="chip"
                 aria-pressed={category === name}
@@ -166,7 +166,7 @@ function App() {
                 }}
               >
                 {name ? categoryLabels[name] ?? name : <>All <span className="tabular-nums">{icons.length}</span></>}
-              </Button>
+              </button>
             ))}
           </div>
         </div>
@@ -192,7 +192,8 @@ function App() {
           <div className="rounded-2xl border border-line bg-surface p-6">
             <h2 className="text-lg font-semibold">No matching icons</h2>
             <p className="mt-1 text-sm text-muted">Try a different search or category.</p>
-            <Button
+            <button
+              type="button"
               className="mt-2 min-h-11 cursor-pointer text-sm font-medium underline underline-offset-4"
               onClick={() => {
                 setQuery('')
@@ -202,7 +203,7 @@ function App() {
               }}
             >
               Clear filters
-            </Button>
+            </button>
           </div>
         )}
       </section>

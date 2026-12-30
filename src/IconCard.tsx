@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Button } from './components/controls'
 import type { Icon } from './icons'
 
 const previewVisibility = new WeakMap<Element, (visible: boolean) => void>()
@@ -41,7 +40,8 @@ function IconPreview({ path, label, onCopy }: { path: string; label: string; onC
   }
 
   return (
-    <Button
+    <button
+      type="button"
       className="group relative grid h-20 cursor-pointer touch-manipulation place-items-center rounded-2xl border border-line hover:border-accent hover:bg-hover motion-safe:transition-colors motion-safe:duration-200"
       aria-label={`Copy SVG URL for ${label}`}
       onClick={() => void copy()}
@@ -61,7 +61,7 @@ function IconPreview({ path, label, onCopy }: { path: string; label: string; onC
           </svg>
         </span>
       )}
-    </Button>
+    </button>
   )
 }
 
