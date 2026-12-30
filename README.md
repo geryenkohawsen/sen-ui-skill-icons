@@ -187,7 +187,7 @@ The project owner manages production deployment through Cloudflare. When changes
 | <img src="./public/icons/figma.svg" width="40" height="40" alt="Figma"> | Figma | `figma` | [Default](https://skill.sen-ui.com/icons/figma.svg) · [Light](https://skill.sen-ui.com/icons/figma-light.svg) |
 | <img src="./public/icons/fusion360.svg" width="40" height="40" alt="Fusion 360"> | Fusion 360 | `fusion360` | [Default](https://skill.sen-ui.com/icons/fusion360.svg) · [Light](https://skill.sen-ui.com/icons/fusion360-light.svg) |
 | <img src="./public/icons/ibispaint-color.svg" width="40" height="40" alt="ibisPaint X"> | ibisPaint X | `ibispaint` | [Default](https://skill.sen-ui.com/icons/ibispaint.svg) · [Color](https://skill.sen-ui.com/icons/ibispaint-color.svg) |
-| <img src="./public/icons/procreate.svg" width="40" height="40" alt="Procreate"> | Procreate | `procreate` | [Default](https://skill.sen-ui.com/icons/procreate.svg) |
+| <img src="./public/icons/procreate.svg" width="40" height="40" alt="Procreate"> | Procreate | `procreate` | [Default](https://skill.sen-ui.com/icons/procreate.svg) · [Light](https://skill.sen-ui.com/icons/procreate-light.svg) |
 | <img src="./public/icons/sketchup.svg" width="40" height="40" alt="SketchUp"> | SketchUp | `sketchup` | [Default](https://skill.sen-ui.com/icons/sketchup.svg) · [Light](https://skill.sen-ui.com/icons/sketchup-light.svg) |
 | <img src="./public/icons/spotify.svg" width="40" height="40" alt="Spotify"> | Spotify | `spotify` | [Default](https://skill.sen-ui.com/icons/spotify.svg) · [Light](https://skill.sen-ui.com/icons/spotify-light.svg) |
 

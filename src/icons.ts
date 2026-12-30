@@ -268,7 +268,7 @@ const catalog: Record<string, readonly Omit<Icon, 'category'>[]> = {
     { slug: "illustrator", name: "Adobe Illustrator", aliases: ["ai"] },
     { slug: "photoshop", name: "Adobe Photoshop", aliases: ["ps"] },
     { slug: "premiere", name: "Adobe Premiere Pro", aliases: ["pr"] },
-    { slug: "procreate", name: "Procreate" },
+    { slug: "procreate", name: "Procreate", hasLight: true },
     { slug: "sketchup", name: "SketchUp", hasLight: true },
     { slug: "spotify", name: "Spotify", hasLight: true },
     { slug: "xd", name: "Adobe XD" },
