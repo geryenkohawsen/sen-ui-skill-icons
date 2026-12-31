@@ -6,12 +6,14 @@ const registered = new Set(icons.flatMap(({ slug, hasLight, hasColor }) => [
   ...(hasLight ? [`${slug}-light.svg`] : []),
   ...(hasColor ? [`${slug}-color.svg`] : []),
 ]))
+// Keep published SVG URLs available after their variants leave the catalog.
+const retired = new Set(['nextjs-color.svg'])
 const files = new Set(readdirSync(new URL('../public/icons/', import.meta.url), { withFileTypes: true })
   .filter((entry) => entry.isFile() && entry.name.toLowerCase().endsWith('.svg'))
   .map((entry) => entry.name))
 
-const missing = [...registered].filter((file) => !files.has(file))
-const unregistered = [...files].filter((file) => !registered.has(file))
+const missing = [...registered, ...retired].filter((file) => !files.has(file))
+const unregistered = [...files].filter((file) => !registered.has(file) && !retired.has(file))
 const credits = readFileSync(new URL('../docs/attribution/README.md', import.meta.url), 'utf8')
 const uncredited = icons.filter(({ slug }) => !['', '-light', '-color'].some((variant) => credits.includes(`\`${slug}${variant}\``)))
 if (missing.length) console.error('Missing SVGs:', missing.sort().join(', '))
