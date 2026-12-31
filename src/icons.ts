@@ -33,6 +33,7 @@ const catalog: Record<string, readonly Omit<Icon, 'category'>[]> = {
     { slug: "nasm", name: "NASM", hasLight: true, hasColor: true, aliases: ["netwide assembler"] },
     { slug: "nim", name: "Nim", hasLight: true, hasColor: true },
     { slug: "ocaml", name: "OCaml", hasColor: true },
+    { slug: "openedge", name: "Progress OpenEdge", hasLight: true, hasColor: true, aliases: ["progress 4gl", "openedge abl", "abl", "4gl"] },
     { slug: "perl", name: "Perl", hasColor: true, defaultIsColor: true },
     { slug: "php", name: "PHP", hasLight: true },
     { slug: "pkl", name: "Pkl", hasLight: true },
