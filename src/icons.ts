@@ -70,6 +70,7 @@ const catalog: Record<string, readonly Omit<Icon, 'category'>[]> = {
     { slug: "elysia", name: "ElysiaJS", hasLight: true },
     { slug: "ember", name: "Ember.js", hasLight: true, hasColor: true },
     { slug: "emotion", name: "Emotion", hasLight: true },
+    { slug: "entityframeworkcore", name: "Entity Framework Core", hasColor: true, defaultIsColor: true, aliases: ["efcore", "ef core", "entity framework"] },
     { slug: "expressjs", name: "Express.js", hasLight: true, aliases: ["express"] },
     { slug: "fastapi", name: "FastAPI", hasColor: true },
     { slug: "flask", name: "Flask", hasLight: true },
