@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<defs><linearGradient id="mjml-bg" x2="0" y2="1"><stop stop-color="#f45e43"/><stop offset="1" stop-color="#f63a4d"/></linearGradient></defs>
+<rect width="256" height="256" rx="60" fill="url(#mjml-bg)"/>
+<g transform="translate(38 45.294921875) scale(0.17578125)"><svg xmlns="http://www.w3.org/2000/svg" overflow="hidden" viewBox="0 0 124 114" width="1024" height="941"><rect fill="#fff" width="86.22" height="28.97" rx="14.48" ry="14.48"></rect><ellipse fill="#fff" cx="109.21" cy="14.48" rx="14.79" ry="14.48"></ellipse><path fill="#fff" d="M52.6,41.26h56.58a14.52,14.52,0,1,1,.59,29H52.6a14.52,14.52,0,1,1-.59-29H52.6Z" transform="translate(0 2)"></path><circle fill="#fff" cx="14.78" cy="57.76" r="14.78"></circle><rect fill="#fff" y="85.03" width="86.22" height="28.97" rx="14.48" ry="14.48"></rect><ellipse fill="#fff" cx="109.21" cy="99.51" rx="14.79" ry="14.49"></ellipse></svg></g>
+</svg>
