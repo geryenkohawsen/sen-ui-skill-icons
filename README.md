@@ -144,7 +144,7 @@ The project owner manages production deployment through Cloudflare. When changes
 |---|---|---|---|
 | <img src="./public/icons/anaconda-color.svg" width="40" height="40" alt="Anaconda"> | Anaconda | `anaconda` | [Default](https://skill.sen-ui.com/icons/anaconda.svg) · [Light](https://skill.sen-ui.com/icons/anaconda-light.svg) · [Color](https://skill.sen-ui.com/icons/anaconda-color.svg) |
 | <img src="./public/icons/cassandra.svg" width="40" height="40" alt="Apache Cassandra"> | Apache Cassandra | `cassandra` | [Default](https://skill.sen-ui.com/icons/cassandra.svg) · [Light](https://skill.sen-ui.com/icons/cassandra-light.svg) |
-| <img src="./public/icons/kafka.svg" width="40" height="40" alt="Apache Kafka"> | Apache Kafka | `kafka` | [Default](https://skill.sen-ui.com/icons/kafka.svg) |
+| <img src="./public/icons/kafka-color.svg" width="40" height="40" alt="Apache Kafka"> | Apache Kafka | `kafka` | [Default](https://skill.sen-ui.com/icons/kafka.svg) · [Color](https://skill.sen-ui.com/icons/kafka-color.svg) |
 | <img src="./public/icons/celery.svg" width="40" height="40" alt="Celery"> | Celery | `celery` | [Default](https://skill.sen-ui.com/icons/celery.svg) · [Light](https://skill.sen-ui.com/icons/celery-light.svg) |
 | <img src="./public/icons/chatgpt.svg" width="40" height="40" alt="ChatGPT"> | ChatGPT | `chatgpt` | [Default](https://skill.sen-ui.com/icons/chatgpt.svg) · [Light](https://skill.sen-ui.com/icons/chatgpt-light.svg) |
 | <img src="./public/icons/claude-color.svg" width="40" height="40" alt="Claude"> | Claude | `claude` | [Default](https://skill.sen-ui.com/icons/claude.svg) · [Light](https://skill.sen-ui.com/icons/claude-light.svg) · [Color](https://skill.sen-ui.com/icons/claude-color.svg) |
@@ -211,7 +211,7 @@ The project owner manages production deployment through Cloudflare. When changes
 | <img src="./public/icons/cypress.svg" width="40" height="40" alt="Cypress"> | Cypress | `cypress` | [Default](https://skill.sen-ui.com/icons/cypress.svg) · [Light](https://skill.sen-ui.com/icons/cypress-light.svg) |
 | <img src="./public/icons/deno.svg" width="40" height="40" alt="Deno"> | Deno | `deno` | [Default](https://skill.sen-ui.com/icons/deno.svg) · [Light](https://skill.sen-ui.com/icons/deno-light.svg) |
 | <img src="./public/icons/eclipse.svg" width="40" height="40" alt="Eclipse"> | Eclipse | `eclipse` | [Default](https://skill.sen-ui.com/icons/eclipse.svg) · [Light](https://skill.sen-ui.com/icons/eclipse-light.svg) |
-| <img src="./public/icons/emacs.svg" width="40" height="40" alt="Emacs"> | Emacs | `emacs` | [Default](https://skill.sen-ui.com/icons/emacs.svg) |
+| <img src="./public/icons/emacs-color.svg" width="40" height="40" alt="Emacs"> | Emacs | `emacs` | [Default](https://skill.sen-ui.com/icons/emacs.svg) · [Color](https://skill.sen-ui.com/icons/emacs-color.svg) |
 | <img src="./public/icons/forgejo.svg" width="40" height="40" alt="Forgejo"> | Forgejo | `forgejo` | [Default](https://skill.sen-ui.com/icons/forgejo.svg) · [Light](https://skill.sen-ui.com/icons/forgejo-light.svg) |
 | <img src="./public/icons/gherkin.svg" width="40" height="40" alt="Gherkin"> | Gherkin | `gherkin` | [Default](https://skill.sen-ui.com/icons/gherkin.svg) · [Light](https://skill.sen-ui.com/icons/gherkin-light.svg) |
 | <img src="./public/icons/git.svg" width="40" height="40" alt="Git"> | Git | `git` | [Default](https://skill.sen-ui.com/icons/git.svg) |
@@ -291,8 +291,8 @@ The project owner manages production deployment through Cloudflare. When changes
 | <img src="./public/icons/dart.svg" width="40" height="40" alt="Dart"> | Dart | `dart` | [Default](https://skill.sen-ui.com/icons/dart.svg) · [Light](https://skill.sen-ui.com/icons/dart-light.svg) |
 | <img src="./public/icons/elixir.svg" width="40" height="40" alt="Elixir"> | Elixir | `elixir` | [Default](https://skill.sen-ui.com/icons/elixir.svg) · [Light](https://skill.sen-ui.com/icons/elixir-light.svg) |
 | <img src="./public/icons/forth.svg" width="40" height="40" alt="Forth"> | Forth | `forth` | [Default](https://skill.sen-ui.com/icons/forth.svg) |
-| <img src="./public/icons/fortran.svg" width="40" height="40" alt="Fortran"> | Fortran | `fortran` | [Default](https://skill.sen-ui.com/icons/fortran.svg) |
-| <img src="./public/icons/golang.svg" width="40" height="40" alt="Go"> | Go | `golang` | [Default](https://skill.sen-ui.com/icons/golang.svg) |
+| <img src="./public/icons/fortran-color.svg" width="40" height="40" alt="Fortran"> | Fortran | `fortran` | [Default](https://skill.sen-ui.com/icons/fortran.svg) · [Color](https://skill.sen-ui.com/icons/fortran-color.svg) |
+| <img src="./public/icons/golang-color.svg" width="40" height="40" alt="Go"> | Go | `golang` | [Default](https://skill.sen-ui.com/icons/golang.svg) · [Color](https://skill.sen-ui.com/icons/golang-color.svg) |
 | <img src="./public/icons/haskell.svg" width="40" height="40" alt="Haskell"> | Haskell | `haskell` | [Default](https://skill.sen-ui.com/icons/haskell.svg) · [Light](https://skill.sen-ui.com/icons/haskell-light.svg) |
 | <img src="./public/icons/haxe.svg" width="40" height="40" alt="Haxe"> | Haxe | `haxe` | [Default](https://skill.sen-ui.com/icons/haxe.svg) · [Light](https://skill.sen-ui.com/icons/haxe-light.svg) |
 | <img src="./public/icons/java.svg" width="40" height="40" alt="Java"> | Java | `java` | [Default](https://skill.sen-ui.com/icons/java.svg) · [Light](https://skill.sen-ui.com/icons/java-light.svg) |
@@ -302,7 +302,7 @@ The project owner manages production deployment through Cloudflare. When changes
 | <img src="./public/icons/lua.svg" width="40" height="40" alt="Lua"> | Lua | `lua` | [Default](https://skill.sen-ui.com/icons/lua.svg) · [Light](https://skill.sen-ui.com/icons/lua-light.svg) |
 | <img src="./public/icons/nasm-color.svg" width="40" height="40" alt="NASM"> | NASM | `nasm` | [Default](https://skill.sen-ui.com/icons/nasm.svg) · [Light](https://skill.sen-ui.com/icons/nasm-light.svg) · [Color](https://skill.sen-ui.com/icons/nasm-color.svg) |
 | <img src="./public/icons/nim-color.svg" width="40" height="40" alt="Nim"> | Nim | `nim` | [Default](https://skill.sen-ui.com/icons/nim.svg) · [Light](https://skill.sen-ui.com/icons/nim-light.svg) · [Color](https://skill.sen-ui.com/icons/nim-color.svg) |
-| <img src="./public/icons/ocaml.svg" width="40" height="40" alt="OCaml"> | OCaml | `ocaml` | [Default](https://skill.sen-ui.com/icons/ocaml.svg) |
+| <img src="./public/icons/ocaml-color.svg" width="40" height="40" alt="OCaml"> | OCaml | `ocaml` | [Default](https://skill.sen-ui.com/icons/ocaml.svg) · [Color](https://skill.sen-ui.com/icons/ocaml-color.svg) |
 | <img src="./public/icons/perl.svg" width="40" height="40" alt="Perl"> | Perl | `perl` | [Default](https://skill.sen-ui.com/icons/perl.svg) |
 | <img src="./public/icons/php.svg" width="40" height="40" alt="PHP"> | PHP | `php` | [Default](https://skill.sen-ui.com/icons/php.svg) · [Light](https://skill.sen-ui.com/icons/php-light.svg) |
 | <img src="./public/icons/pkl.svg" width="40" height="40" alt="Pkl"> | Pkl | `pkl` | [Default](https://skill.sen-ui.com/icons/pkl.svg) · [Light](https://skill.sen-ui.com/icons/pkl-light.svg) |
@@ -346,12 +346,12 @@ The project owner manages production deployment through Cloudflare. When changes
 |---|---|---|---|
 | <img src="./public/icons/dotnet.svg" width="40" height="40" alt=".NET"> | .NET | `dotnet` | [Default](https://skill.sen-ui.com/icons/dotnet.svg) |
 | <img src="./public/icons/actix.svg" width="40" height="40" alt="Actix"> | Actix | `actix` | [Default](https://skill.sen-ui.com/icons/actix.svg) · [Light](https://skill.sen-ui.com/icons/actix-light.svg) |
-| <img src="./public/icons/adonis.svg" width="40" height="40" alt="AdonisJS"> | AdonisJS | `adonis` | [Default](https://skill.sen-ui.com/icons/adonis.svg) |
+| <img src="./public/icons/adonis-color.svg" width="40" height="40" alt="AdonisJS"> | AdonisJS | `adonis` | [Default](https://skill.sen-ui.com/icons/adonis.svg) · [Color](https://skill.sen-ui.com/icons/adonis-color.svg) |
 | <img src="./public/icons/alpinejs.svg" width="40" height="40" alt="Alpine.js"> | Alpine.js | `alpinejs` | [Default](https://skill.sen-ui.com/icons/alpinejs.svg) · [Light](https://skill.sen-ui.com/icons/alpinejs-light.svg) |
 | <img src="./public/icons/angular.svg" width="40" height="40" alt="Angular"> | Angular | `angular` | [Default](https://skill.sen-ui.com/icons/angular.svg) · [Light](https://skill.sen-ui.com/icons/angular-light.svg) |
-| <img src="./public/icons/apollo.svg" width="40" height="40" alt="Apollo"> | Apollo | `apollo` | [Default](https://skill.sen-ui.com/icons/apollo.svg) |
+| <img src="./public/icons/apollo-color.svg" width="40" height="40" alt="Apollo"> | Apollo | `apollo` | [Default](https://skill.sen-ui.com/icons/apollo.svg) · [Color](https://skill.sen-ui.com/icons/apollo-color.svg) |
 | <img src="./public/icons/appwrite.svg" width="40" height="40" alt="Appwrite"> | Appwrite | `appwrite` | [Default](https://skill.sen-ui.com/icons/appwrite.svg) |
-| <img src="./public/icons/astro.svg" width="40" height="40" alt="Astro"> | Astro | `astro` | [Default](https://skill.sen-ui.com/icons/astro.svg) |
+| <img src="./public/icons/astro-color.svg" width="40" height="40" alt="Astro"> | Astro | `astro` | [Default](https://skill.sen-ui.com/icons/astro.svg) · [Color](https://skill.sen-ui.com/icons/astro-color.svg) |
 | <img src="./public/icons/babel.svg" width="40" height="40" alt="Babel"> | Babel | `babel` | [Default](https://skill.sen-ui.com/icons/babel.svg) |
 | <img src="./public/icons/bootstrap.svg" width="40" height="40" alt="Bootstrap"> | Bootstrap | `bootstrap` | [Default](https://skill.sen-ui.com/icons/bootstrap.svg) |
 | <img src="./public/icons/css.svg" width="40" height="40" alt="CSS"> | CSS | `css` | [Default](https://skill.sen-ui.com/icons/css.svg) |
@@ -363,10 +363,10 @@ The project owner manages production deployment through Cloudflare. When changes
 | <img src="./public/icons/ember.svg" width="40" height="40" alt="Ember.js"> | Ember.js | `ember` | [Default](https://skill.sen-ui.com/icons/ember.svg) |
 | <img src="./public/icons/emotion.svg" width="40" height="40" alt="Emotion"> | Emotion | `emotion` | [Default](https://skill.sen-ui.com/icons/emotion.svg) · [Light](https://skill.sen-ui.com/icons/emotion-light.svg) |
 | <img src="./public/icons/expressjs.svg" width="40" height="40" alt="Express.js"> | Express.js | `expressjs` | [Default](https://skill.sen-ui.com/icons/expressjs.svg) · [Light](https://skill.sen-ui.com/icons/expressjs-light.svg) |
-| <img src="./public/icons/fastapi.svg" width="40" height="40" alt="FastAPI"> | FastAPI | `fastapi` | [Default](https://skill.sen-ui.com/icons/fastapi.svg) |
+| <img src="./public/icons/fastapi-color.svg" width="40" height="40" alt="FastAPI"> | FastAPI | `fastapi` | [Default](https://skill.sen-ui.com/icons/fastapi.svg) · [Color](https://skill.sen-ui.com/icons/fastapi-color.svg) |
 | <img src="./public/icons/flask.svg" width="40" height="40" alt="Flask"> | Flask | `flask` | [Default](https://skill.sen-ui.com/icons/flask.svg) · [Light](https://skill.sen-ui.com/icons/flask-light.svg) |
 | <img src="./public/icons/flutter.svg" width="40" height="40" alt="Flutter"> | Flutter | `flutter` | [Default](https://skill.sen-ui.com/icons/flutter.svg) · [Light](https://skill.sen-ui.com/icons/flutter-light.svg) |
-| <img src="./public/icons/gatsby.svg" width="40" height="40" alt="Gatsby"> | Gatsby | `gatsby` | [Default](https://skill.sen-ui.com/icons/gatsby.svg) |
+| <img src="./public/icons/gatsby-color.svg" width="40" height="40" alt="Gatsby"> | Gatsby | `gatsby` | [Default](https://skill.sen-ui.com/icons/gatsby.svg) · [Color](https://skill.sen-ui.com/icons/gatsby-color.svg) |
 | <img src="./public/icons/graphql-color.svg" width="40" height="40" alt="GraphQL"> | GraphQL | `graphql` | [Default](https://skill.sen-ui.com/icons/graphql.svg) · [Light](https://skill.sen-ui.com/icons/graphql-light.svg) · [Color](https://skill.sen-ui.com/icons/graphql-color.svg) |
 | <img src="./public/icons/gtk.svg" width="40" height="40" alt="GTK"> | GTK | `gtk` | [Default](https://skill.sen-ui.com/icons/gtk.svg) · [Light](https://skill.sen-ui.com/icons/gtk-light.svg) |
 | <img src="./public/icons/hibernate.svg" width="40" height="40" alt="Hibernate"> | Hibernate | `hibernate` | [Default](https://skill.sen-ui.com/icons/hibernate.svg) · [Light](https://skill.sen-ui.com/icons/hibernate-light.svg) |
@@ -387,12 +387,12 @@ The project owner manages production deployment through Cloudflare. When changes
 | <img src="./public/icons/odoo-color.svg" width="40" height="40" alt="Odoo"> | Odoo | `odoo` | [Default](https://skill.sen-ui.com/icons/odoo.svg) · [Light](https://skill.sen-ui.com/icons/odoo-light.svg) · [Color](https://skill.sen-ui.com/icons/odoo-color.svg) |
 | <img src="./public/icons/p5js.svg" width="40" height="40" alt="p5.js"> | p5.js | `p5js` | [Default](https://skill.sen-ui.com/icons/p5js.svg) |
 | <img src="./public/icons/pinia.svg" width="40" height="40" alt="Pinia"> | Pinia | `pinia` | [Default](https://skill.sen-ui.com/icons/pinia.svg) · [Light](https://skill.sen-ui.com/icons/pinia-light.svg) |
-| <img src="./public/icons/prisma.svg" width="40" height="40" alt="Prisma"> | Prisma | `prisma` | [Default](https://skill.sen-ui.com/icons/prisma.svg) |
+| <img src="./public/icons/prisma-color.svg" width="40" height="40" alt="Prisma"> | Prisma | `prisma` | [Default](https://skill.sen-ui.com/icons/prisma.svg) · [Color](https://skill.sen-ui.com/icons/prisma-color.svg) |
 | <img src="./public/icons/pug.svg" width="40" height="40" alt="Pug"> | Pug | `pug` | [Default](https://skill.sen-ui.com/icons/pug.svg) · [Light](https://skill.sen-ui.com/icons/pug-light.svg) |
 | <img src="./public/icons/qt.svg" width="40" height="40" alt="Qt"> | Qt | `qt` | [Default](https://skill.sen-ui.com/icons/qt.svg) · [Light](https://skill.sen-ui.com/icons/qt-light.svg) |
 | <img src="./public/icons/react-color.svg" width="40" height="40" alt="React"> | React | `react` | [Default](https://skill.sen-ui.com/icons/react.svg) · [Light](https://skill.sen-ui.com/icons/react-light.svg) · [Color](https://skill.sen-ui.com/icons/react-color.svg) |
 | <img src="./public/icons/reactivex.svg" width="40" height="40" alt="ReactiveX"> | ReactiveX | `reactivex` | [Default](https://skill.sen-ui.com/icons/reactivex.svg) · [Light](https://skill.sen-ui.com/icons/reactivex-light.svg) |
-| <img src="./public/icons/redux.svg" width="40" height="40" alt="Redux"> | Redux | `redux` | [Default](https://skill.sen-ui.com/icons/redux.svg) |
+| <img src="./public/icons/redux-color.svg" width="40" height="40" alt="Redux"> | Redux | `redux` | [Default](https://skill.sen-ui.com/icons/redux.svg) · [Color](https://skill.sen-ui.com/icons/redux-color.svg) |
 | <img src="./public/icons/remix.svg" width="40" height="40" alt="Remix"> | Remix | `remix` | [Default](https://skill.sen-ui.com/icons/remix.svg) · [Light](https://skill.sen-ui.com/icons/remix-light.svg) |
 | <img src="./public/icons/restapi.svg" width="40" height="40" alt="REST API"> | REST API | `restapi` | [Default](https://skill.sen-ui.com/icons/restapi.svg) · [Light](https://skill.sen-ui.com/icons/restapi-light.svg) |
 | <img src="./public/icons/rocket.svg" width="40" height="40" alt="Rocket"> | Rocket | `rocket` | [Default](https://skill.sen-ui.com/icons/rocket.svg) |
@@ -404,7 +404,7 @@ The project owner manages production deployment through Cloudflare. When changes
 | <img src="./public/icons/solidjs.svg" width="40" height="40" alt="SolidJS"> | SolidJS | `solidjs` | [Default](https://skill.sen-ui.com/icons/solidjs.svg) · [Light](https://skill.sen-ui.com/icons/solidjs-light.svg) |
 | <img src="./public/icons/spring.svg" width="40" height="40" alt="Spring"> | Spring | `spring` | [Default](https://skill.sen-ui.com/icons/spring.svg) · [Light](https://skill.sen-ui.com/icons/spring-light.svg) |
 | <img src="./public/icons/styledcomponents.svg" width="40" height="40" alt="styled-components"> | styled-components | `styledcomponents` | [Default](https://skill.sen-ui.com/icons/styledcomponents.svg) |
-| <img src="./public/icons/svelte.svg" width="40" height="40" alt="Svelte"> | Svelte | `svelte` | [Default](https://skill.sen-ui.com/icons/svelte.svg) |
+| <img src="./public/icons/svelte-color.svg" width="40" height="40" alt="Svelte"> | Svelte | `svelte` | [Default](https://skill.sen-ui.com/icons/svelte.svg) · [Color](https://skill.sen-ui.com/icons/svelte-color.svg) |
 | <img src="./public/icons/svg.svg" width="40" height="40" alt="SVG"> | SVG | `svg` | [Default](https://skill.sen-ui.com/icons/svg.svg) · [Light](https://skill.sen-ui.com/icons/svg-light.svg) |
 | <img src="./public/icons/symfony.svg" width="40" height="40" alt="Symfony"> | Symfony | `symfony` | [Default](https://skill.sen-ui.com/icons/symfony.svg) · [Light](https://skill.sen-ui.com/icons/symfony-light.svg) |
 | <img src="./public/icons/tailwindcss-color.svg" width="40" height="40" alt="Tailwind CSS"> | Tailwind CSS | `tailwindcss` | [Default](https://skill.sen-ui.com/icons/tailwindcss.svg) · [Light](https://skill.sen-ui.com/icons/tailwindcss-light.svg) · [Color](https://skill.sen-ui.com/icons/tailwindcss-color.svg) |
