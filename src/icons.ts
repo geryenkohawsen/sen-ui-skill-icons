@@ -148,6 +148,7 @@ const catalog: Record<string, readonly Omit<Icon, 'category'>[]> = {
     { slug: "celery", name: "Celery", hasLight: true },
     { slug: "chatgpt", name: "ChatGPT", hasLight: true, aliases: ["openai", "gpt"] },
     { slug: "claude", name: "Claude", hasLight: true, hasColor: true, aliases: ["anthropic"] },
+    { slug: "dragonflydb", name: "Dragonfly DB", hasLight: true, hasColor: true, aliases: ["dragonfly"] },
     { slug: "dynamodb", name: "DynamoDB", hasLight: true },
     { slug: "elasticsearch", name: "Elasticsearch", hasLight: true },
     { slug: "gemini", name: "Google Gemini", hasLight: true, hasColor: true, aliases: ["gemini"] },
