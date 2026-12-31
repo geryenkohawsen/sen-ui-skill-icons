@@ -226,6 +226,7 @@ const catalog: Record<string, readonly Omit<Icon, 'category'>[]> = {
     { slug: "pycharm", name: "PyCharm", hasLight: true },
     { slug: "regex", name: "Regular Expressions", hasLight: true },
     { slug: "replit", name: "Replit", hasLight: true, hasColor: true },
+    { slug: "resend", name: "Resend", hasLight: true },
     { slug: "retool", name: "Retool", hasLight: true },
     { slug: "rider", name: "Rider", hasLight: true },
     { slug: "rollupjs", name: "Rollup", hasLight: true, aliases: ["rollup"] },

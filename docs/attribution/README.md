@@ -67,6 +67,7 @@ Third-party logos and trademarks belong to their respective owners. Check each b
 - **React** (`react`, `react-light`, `react-color`): React atom mark adapted as badges. The React project identifies the logo as [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) in its [logo licensing clarification](https://github.com/react/react/issues/12570#issuecomment-411130246).
 - **REST API** (`restapi`, `restapi-light`): REST API icon from supplied `rest-api-icon.svg`.
 - **Remix** (`remix`, `remix-light`): Badges use the [official Remix logo assets](https://remix.run/brand) in their dark- and light-background treatments. The Remix name and logos are trademarks of Shopify Inc.
+- **Resend** (`resend`, `resend-light`): Supplied white and black icon SVGs from the [Resend Brand Kit](https://resend.com/brand), placed on dark and light badge backgrounds, respectively.
 - **Retool** (`retool`, `retool-light`): Retool logo from supplied `retool-icon.svg`. Retool name and logo are trademarks of Retool, Inc.
 - **Ruby** (`ruby`, `ruby-color`): [Ruby logo](https://www.ruby-lang.org/en/about/logo/), © 2006 Yukihiro Matsumoto, [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/). The variants use dark and red rounded backgrounds.
 - **Ruby on Rails** (`rails`, `rails-color`): Existing Rails mark in white on dark and red backgrounds.
