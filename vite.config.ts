@@ -17,6 +17,7 @@ export default defineConfig({
   input: [
     resolve(import.meta.dirname, 'index.html'),
     resolve(import.meta.dirname, 'icons/index.html'),
+    resolve(import.meta.dirname, 'faq/index.html'),
   ],
   build: { copyPublicDir: false },
   plugins: [
@@ -71,6 +72,7 @@ export default defineConfig({
         writeFileSync(resolve(dir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>${site}/</loc></url>
+  <url><loc>${site}/faq/</loc></url>
   <url>
     <loc>${site}/icons/</loc>
 ${images.join('')}  </url>
@@ -107,7 +109,8 @@ Use only the files listed below, because other names return a 404. The library i
 
 ## Pages
 
-- [Home](${site}/): how to use the icons and common questions
+- [Home](${site}/): how to use the icons
+- [FAQ](${site}/faq/): usage, licensing, variants, and icon requests
 - [Icon gallery](${site}/icons/): search and copy icon URLs
 - [Icon credits](https://github.com/geryenkohawsen/sen-ui-skill-icons/blob/main/docs/attribution/README.md): sources, licenses, and trademarks
 - [Source code](https://github.com/geryenkohawsen/sen-ui-skill-icons): request or contribute an icon

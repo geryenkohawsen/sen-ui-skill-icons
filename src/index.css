@@ -216,13 +216,13 @@
   }
 }
 
-.landing-guide {
+.guide {
   h2 {
     @apply text-2xl font-bold tracking-tight text-balance sm:text-3xl;
   }
 
-  h3 {
-    @apply mt-8 text-lg font-semibold;
+  &.faq h2 {
+    @apply mt-8 text-lg font-semibold tracking-normal;
   }
 
   p, li {
