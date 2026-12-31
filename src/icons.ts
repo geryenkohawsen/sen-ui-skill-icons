@@ -283,6 +283,7 @@ const catalog: Record<string, readonly Omit<Icon, 'category'>[]> = {
     { slug: "photoshop", name: "Adobe Photoshop", hasColor: true, defaultIsColor: true, aliases: ["ps"] },
     { slug: "premiere", name: "Adobe Premiere Pro", hasColor: true, defaultIsColor: true, aliases: ["pr"] },
     { slug: "procreate", name: "Procreate", hasLight: true },
+    { slug: "rhino", name: "Rhino 3D", hasLight: true, aliases: ["rhino3d", "rhinoceros", "rhinoceros 3d"] },
     { slug: "sketchup", name: "SketchUp", hasLight: true },
     { slug: "spotify", name: "Spotify", hasLight: true },
     { slug: "xd", name: "Adobe XD", hasColor: true, defaultIsColor: true },
