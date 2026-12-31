@@ -139,6 +139,7 @@ const catalog: Record<string, readonly Omit<Icon, 'category'>[]> = {
     { slug: "firebase", name: "Firebase", hasLight: true },
     { slug: "gcp", name: "Google Cloud", hasLight: true, aliases: ["google cloud platform", "googlecloud"] },
     { slug: "heroku", name: "Heroku", hasColor: true, defaultIsColor: true },
+    { slug: "hostinger", name: "Hostinger", hasLight: true, hasColor: true },
     { slug: "ipfs", name: "IPFS", hasLight: true },
     { slug: "kubernetes", name: "Kubernetes", hasLight: true, hasColor: true, aliases: ["k8s"] },
     { slug: "mikrotik", name: "MikroTik", hasLight: true, aliases: ["routeros", "routerboard"] },
