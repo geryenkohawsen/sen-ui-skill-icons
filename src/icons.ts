@@ -18,6 +18,7 @@ const catalog: Record<string, readonly Omit<Icon, 'category'>[]> = {
     { slug: "clojure", name: "Clojure", hasLight: true },
     { slug: "coffeescript", name: "CoffeeScript", hasLight: true },
     { slug: "crystal", name: "Crystal", hasLight: true },
+    { slug: "cython", name: "Cython", hasLight: true, hasColor: true, aliases: ["pyx"] },
     { slug: "dart", name: "Dart", hasLight: true },
     { slug: "elixir", name: "Elixir", hasLight: true },
     { slug: "forth", name: "Forth", hasColor: true, defaultIsColor: true },
