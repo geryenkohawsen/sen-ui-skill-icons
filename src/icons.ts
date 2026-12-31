@@ -219,6 +219,7 @@ const catalog: Record<string, readonly Omit<Icon, 'category'>[]> = {
     { slug: "jest", name: "Jest", hasColor: true, defaultIsColor: true },
     { slug: "jira", name: "Jira", hasLight: true, hasColor: true },
     { slug: "keepassxc", name: "KeePassXC", hasLight: true, aliases: ["keepass"] },
+    { slug: "keil", name: "Keil µVision", hasColor: true, defaultIsColor: true, aliases: ["uvision", "uvision5", "keil uvision", "keil mdk"] },
     { slug: "latex", name: "LaTeX", hasLight: true },
     { slug: "linear", name: "Linear", hasLight: true },
     { slug: "markdown", name: "Markdown", hasLight: true, aliases: ["md"] },

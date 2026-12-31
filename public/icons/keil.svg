@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<defs><radialGradient id="keil-bg" cx="127.5" cy="127.5" r="150" gradientUnits="userSpaceOnUse"><stop offset="0.267" stop-color="#3b854b"/><stop offset="0.333" stop-color="#3b854b"/><stop offset="0.4" stop-color="#3b8349"/><stop offset="0.467" stop-color="#397f47"/><stop offset="0.533" stop-color="#377a45"/><stop offset="0.6" stop-color="#357542"/><stop offset="0.667" stop-color="#326d3d"/><stop offset="0.733" stop-color="#2f683a"/><stop offset="0.8" stop-color="#2d6438"/><stop offset="0.867" stop-color="#2a5e34"/><stop offset="0.933" stop-color="#295b33"/></radialGradient></defs>
+<g transform="scale(1.127753) translate(-14 -14)">
+<rect x="14" y="14" width="227" height="227" rx="27" fill="#152f1a"/>
+<rect x="18" y="18" width="219" height="219" rx="23" fill="url(#keil-bg)"/>
+<path fill="#fcfefd" d="M40 30H210L130 219Z"/><path fill="#3b854b" d="M100 55H121V103.3Q134 110.2 147 103.3V55H168V121H150Q148.8 118.5 148.3 115.8Q134 129.5 121 116.8V145H100Z"/><path fill="#fff" d="M175.5 154H206Q208.6 154 208.6 157V162.5Q208.6 166 205.5 166H185.5Q183.6 166 183.6 168V177H190C204 177 212.3 184 212.3 195.5C212.3 208 203 216 187.5 216C180 216 174.5 214 171.7 211.5Q170.5 210.3 170.5 208.5V204Q170.5 201 173.5 202.2C177.5 204 181.5 205.2 186.5 205.2C194.5 205.2 198.9 201.5 198.9 195.7C198.9 189.5 194 186.8 186.5 186.8Q181.5 186.8 177.5 187.5Q173.2 188.2 173.2 184.5V156.5Q173.2 154 175.5 154Z"/>
+</g>
+</svg>
