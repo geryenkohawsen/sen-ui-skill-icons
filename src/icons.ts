@@ -175,6 +175,7 @@ const catalog: Record<string, readonly Omit<Icon, 'category'>[]> = {
   ],
   "Developer tools": [
     { slug: "androidstudio", name: "Android Studio", hasLight: true },
+    { slug: "antigravity", name: "Google Antigravity", hasLight: true, hasColor: true, aliases: ["antigravity ide"] },
     { slug: "atom", name: "Atom" },
     { slug: "azul", name: "Azul" },
     { slug: "bash", name: "Bash", hasLight: true, aliases: ["shell", "terminal"] },
@@ -185,6 +186,7 @@ const catalog: Record<string, readonly Omit<Icon, 'category'>[]> = {
     { slug: "codeberg", name: "Codeberg", hasLight: true },
     { slug: "codepen", name: "CodePen", hasLight: true },
     { slug: "codex", name: "Codex", hasLight: true, hasColor: true, aliases: ["openai codex"] },
+    { slug: "cursor", name: "Cursor", hasLight: true, aliases: ["cursor ide"] },
     { slug: "cypress", name: "Cypress", hasLight: true },
     { slug: "deno", name: "Deno", hasLight: true },
     { slug: "eclipse", name: "Eclipse", hasLight: true },
