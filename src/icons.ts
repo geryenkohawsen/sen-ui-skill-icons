@@ -37,6 +37,7 @@ const catalog: Record<string, readonly Omit<Icon, 'category'>[]> = {
     { slug: "php", name: "PHP", hasLight: true },
     { slug: "pkl", name: "Pkl", hasLight: true },
     { slug: "processing", name: "Processing", hasLight: true },
+    { slug: "prolog", name: "Prolog", hasLight: true, aliases: ["swi-prolog", "swi prolog"] },
     { slug: "python", name: "Python", hasLight: true, aliases: ["py"] },
     { slug: "r", name: "R", hasLight: true },
     { slug: "ruby", name: "Ruby", hasColor: true },
