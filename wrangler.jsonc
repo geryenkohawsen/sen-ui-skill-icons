@@ -1,9 +1,8 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  // Keep this name: it is part of the published workers.dev icon URLs.
-  "name": "dev-skill-icons",
+  // Must match the Worker that serves skill.sen-ui.com. Another name would create a new Worker and move the domain to it.
+  "name": "sen-ui-skill-icons",
   "compatibility_date": "2026-11-19",
-  // Adding routes turns workers.dev off by default; published icon URLs depend on it.
   "workers_dev": true,
   "routes": [{ "pattern": "skill.sen-ui.com", "custom_domain": true }],
   "assets": {

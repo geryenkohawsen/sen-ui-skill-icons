@@ -4,7 +4,7 @@ Sen UI's Skill Icons: a static SVG icon library at https://skill.sen-ui.com. The
 
 ## Guardrails
 
-- **Published URLs are permanent.** People embed `/icons/{slug}.svg` in READMEs, on both `skill.sen-ui.com` and the older `dev-skill-icons.geryenkohawsen.workers.dev`. Keep every existing slug, the gallery page at `/icons/`, the Worker name in `wrangler.jsonc`, and `workers_dev: true`.
+- **Published URLs are permanent.** People embed `https://skill.sen-ui.com/icons/{slug}.svg` in READMEs. Keep every existing slug, the gallery page at `/icons/`, and the Worker name in `wrangler.jsonc`.
 - **Pushing to `main` deploys to production.** Get the user's approval before each push or deploy.
 - **Stay static and $0/month** on Cloudflare Workers Static Assets: everything is built to `dist/`, with no Worker code, SSR, backend, database, object storage, or dynamic image generation.
 - Check current Cloudflare documentation before changing routing, caching, or deployment settings.
