@@ -218,6 +218,7 @@ const catalog: Record<string, readonly Omit<Icon, 'category'>[]> = {
     { slug: "neovim", name: "Neovim", hasLight: true },
     { slug: "nodejs", name: "Node.js", hasLight: true, hasColor: true, aliases: ["node"] },
     { slug: "npm", name: "npm", hasLight: true },
+    { slug: "openapi", name: "OpenAPI", hasLight: true, aliases: ["openapi specification", "oas"] },
     { slug: "phpstorm", name: "PhpStorm", hasLight: true },
     { slug: "pnpm", name: "pnpm", hasLight: true },
     { slug: "postman", name: "Postman", hasLight: true, hasColor: true },
