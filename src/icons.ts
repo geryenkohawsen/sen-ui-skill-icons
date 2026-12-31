@@ -79,6 +79,7 @@ const catalog: Record<string, readonly Omit<Icon, 'category'>[]> = {
     { slug: "htmx", name: "htmx", hasLight: true, aliases: ["html extensions"] },
     { slug: "jquery", name: "jQuery" },
     { slug: "ktor", name: "Ktor", hasLight: true, aliases: ["ktorio"] },
+    { slug: "kuikly", name: "Kuikly", hasLight: true, hasColor: true, aliases: ["kuiklyui"] },
     { slug: "laravel", name: "Laravel", hasLight: true },
     { slug: "less", name: "Less", hasLight: true },
     { slug: "lit", name: "Lit", hasLight: true },
