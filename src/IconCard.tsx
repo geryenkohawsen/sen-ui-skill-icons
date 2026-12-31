@@ -93,7 +93,7 @@ export function IconCard({ icon, initialPreview, onAction }: { icon: Icon; initi
   // Titles stay in the document for native Find while preview controls wait.
   const variants = showPreviews ? [
     ...(icon.hasLight ? [{ path: `/icons/${icon.slug}-light.svg`, label: `${icon.name} (light)` }] : []),
-    { path, label: icon.hasLight || icon.hasColor ? `${icon.name} (dark)` : icon.name },
+    ...(icon.defaultIsColor ? [] : [{ path, label: icon.hasLight || icon.hasColor ? `${icon.name} (dark)` : icon.name }]),
     ...(icon.hasColor ? [{ path: `/icons/${icon.slug}-color.svg`, label: `${icon.name} (color)` }] : []),
   ] : []
 

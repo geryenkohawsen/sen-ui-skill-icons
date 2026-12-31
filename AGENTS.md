@@ -21,6 +21,8 @@ Sen UI's Skill Icons: a static SVG icon library at https://skill.sen-ui.com. The
 
 Dark is the default variant (`{slug}.svg`). The light variant is `{slug}-light.svg`. For each new icon, check whether a brand color or gradient can serve as the badge background. Add a third variant (`{slug}-color.svg`) when a contrasting mark remains clear at 48 px.
 
+A brand-color badge always has a `-color` URL, even when it is the only variant, such as `typescript`. Until a dark badge exists, publish the same file as `{slug}.svg` too, and set `hasColor: true` and `defaultIsColor: true` in `src/icons.ts`. When you add the dark badge, replace `{slug}.svg` and remove `defaultIsColor`.
+
 1. **Source the logo.** Get the official vector and note where it came from, its license, and its trademark owner. Leave any of these you cannot confirm out of the credit and tell the user.
 2. **Pick the slug.** Use lowercase letters and digits only, such as `discordpy` or `thunderclient`. `-light` and `-color` are the only suffixes. Search `src/icons.ts` first, including `aliases`, in case the icon exists.
 3. **Prepare the symbol.** Save the logo without its background as `public/work/{slug}.svg`. Strip unneeded metadata (such as XML/DOCTYPE prologs, `<title>`, `role`, `class`, editor namespaces, and inline `style=` attributes) and use presentation attributes. Replace `<filter>` blurs with pure-vector gradients if needed. The README section "Preview a logo" lists what the SVG may contain.
