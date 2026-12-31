@@ -3,11 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Answers about Sen UI's Skill Icons: where you can use the {{iconCount}} free SVG icons, licensing, light and dark versions, and how to request a missing icon." />
+    <meta name="description" content="Answers about Sen UI's Skill Icons: how to add the {{iconCount}} free SVG icons to your project or README, licensing, light and dark versions, and how to request a missing icon." />
     <title>Frequently asked questions | Sen UI's Skill Icons</title>
     <link rel="canonical" href="https://skill.sen-ui.com/faq/" />
     <meta property="og:title" content="Frequently asked questions | Sen UI's Skill Icons" />
-    <meta property="og:description" content="Answers about Sen UI's Skill Icons: where you can use the {{iconCount}} free SVG icons, licensing, light and dark versions, and how to request a missing icon." />
+    <meta property="og:description" content="Answers about Sen UI's Skill Icons: how to add the {{iconCount}} free SVG icons to your project or README, licensing, light and dark versions, and how to request a missing icon." />
     <meta property="og:url" content="https://skill.sen-ui.com/faq/" />
     <!-- include head -->
   </head>
@@ -18,10 +18,18 @@
         <!-- include header -->
 
         <main id="main-content" tabindex="-1" class="flex-1 pt-10 pb-20 sm:pt-14">
-          <div class="guide faq mx-auto max-w-3xl">
+          <div class="faq mx-auto max-w-3xl">
             <h1 class="text-4xl font-bold tracking-tight text-balance sm:text-5xl">Frequently asked questions</h1>
             <h2>What is Skill Icons?</h2>
             <p>Sen UI's Skill Icons is a free library of {{iconCount}} SVG icons for programming languages, frameworks, cloud services, and developer tools. Each icon has its own URL, so you can use it without downloading anything.</p>
+            <h2>How do I add an icon to my project or README?</h2>
+            <ol class="mt-2 list-decimal space-y-2 ps-6">
+              <li>Find an icon in the <a href="/icons/">gallery</a> and select it to copy its SVG URL.</li>
+              <li>Paste the URL into an image tag, like the example below. The same code works on a website, in a web app, or in a GitHub README.</li>
+              <li>Change <code>width</code> and <code>height</code> to any size. SVG icons stay sharp.</li>
+              <li>To host an icon yourself, open its URL and save the SVG file to your project.</li>
+            </ol>
+            <pre class="mt-5 rounded-2xl border border-line bg-surface p-5 text-[13px]/relaxed break-words whitespace-pre-wrap text-ink"><code>&lt;img src="https://skill.sen-ui.com/icons/react.svg" width="48" height="48" alt="React" /&gt;</code></pre>
             <h2>Where can I use the icons?</h2>
             <p>Anywhere that displays SVG images: websites, web apps, documentation, portfolios, slides, and GitHub READMEs. Link to the icon's URL, or save the file and include it in your project.</p>
             <h2>Are the icons free to use?</h2>

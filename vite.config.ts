@@ -109,8 +109,8 @@ Use only the files listed below, because other names return a 404. The library i
 
 ## Pages
 
-- [Home](${site}/): how to use the icons
-- [FAQ](${site}/faq/): usage, licensing, variants, and icon requests
+- [Home](${site}/): overview and icon search
+- [FAQ](${site}/faq/): how to use the icons, licensing, variants, and icon requests
 - [Icon gallery](${site}/icons/): search and copy icon URLs
 - [Icon credits](https://github.com/geryenkohawsen/sen-ui-skill-icons/blob/main/docs/attribution/README.md): sources, licenses, and trademarks
 - [Source code](https://github.com/geryenkohawsen/sen-ui-skill-icons): request or contribute an icon
