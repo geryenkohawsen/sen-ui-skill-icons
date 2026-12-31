@@ -157,6 +157,7 @@ const catalog: Record<string, readonly Omit<Icon, 'category'>[]> = {
   ],
   "Data and machine learning": [
     { slug: "anaconda", name: "Anaconda", hasLight: true, hasColor: true },
+    { slug: "arcgis", name: "ArcGIS", hasLight: true, hasColor: true, aliases: ["esri", "arcgis online", "arcgis pro"] },
     { slug: "cassandra", name: "Apache Cassandra", hasLight: true },
     { slug: "celery", name: "Celery", hasLight: true },
     { slug: "chatgpt", name: "ChatGPT", hasLight: true, aliases: ["openai", "gpt"] },

@@ -8,6 +8,7 @@ Third-party logos and trademarks belong to their respective owners. Check each b
 
 ## Individual icon credits
 
+- **ArcGIS** (`arcgis`, `arcgis-light`, `arcgis-color`): ArcGIS logo from supplied `ArcGIS_Logo_2026.svg`. The dark badge has a white fill inside the frame, and the brand-color badge uses a white mark on a blue gradient taken from the logo. ArcGIS and its logo are trademarks of Esri. See [Esri’s media asset guidelines](https://www.esri.com/en-us/about/media-relations/assets-guidelines).
 - **Arch Linux** (`arch`, `arch-light`, `arch-color`): Badge adaptations of the supplied Arch Linux symbol. The dark and light badges keep the source blue, and the brand-color badge uses a white treatment. The symbol is an Arch Linux trademark. See the [project artwork](https://archlinux.org/art/) and [trademark policy](https://terms.archlinux.org/docs/trademark-policy/).
 - **AutoCAD** (`autocad`, `autocad-light`): Updated using the supplied AutoCAD SVG. The badges preserve its paths and colors and add dark and light backgrounds.
 - **Azure** (`azure`, `azure-light`): Microsoft Azure mark. See [Microsoft’s brand guidelines](https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks).
