@@ -163,6 +163,7 @@ const catalog: Record<string, readonly Omit<Icon, 'category'>[]> = {
     { slug: "jupyter", name: "Jupyter", hasLight: true, hasColor: true, aliases: ["jupyter notebook"] },
     { slug: "kafka", name: "Apache Kafka", hasColor: true },
     { slug: "matlab", name: "MATLAB", hasLight: true },
+    { slug: "qgis", name: "QGIS", hasLight: true, hasColor: true, aliases: ["quantum gis"] },
     { slug: "sqlserver", name: "Microsoft SQL Server", hasLight: true, aliases: ["mssql", "ms sql", "sql server"] },
     { slug: "mongodb", name: "MongoDB", hasLight: true, hasColor: true, aliases: ["mongo"] },
     { slug: "mysql", name: "MySQL", hasLight: true, hasColor: true },
