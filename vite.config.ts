@@ -78,5 +78,43 @@ ${images.join('')}  </url>
 `)
       },
     },
+    {
+      // Gives AI tools the usage rules and every icon URL as plain text (https://llmstxt.org).
+      name: 'llms-txt',
+      apply: 'build',
+      writeBundle({ dir }) {
+        if (!dir) throw new Error('A build output directory is required.')
+        const sections = [...new Set(icons.map((icon) => icon.category))].map((category) => [
+          `## ${category}\n`,
+          ...icons.filter((icon) => icon.category === category).map(({ slug, name, hasLight, hasColor, defaultIsColor }) => {
+            const variants = [hasLight && `${slug}-light.svg`, hasColor && !defaultIsColor && `${slug}-color.svg`].filter(Boolean)
+            return `- [${name}](${site}/icons/${slug}${defaultIsColor ? '-color' : ''}.svg)${variants.length ? `: also ${variants.join(', ')}` : ''}`
+          }),
+        ].join('\n'))
+        writeFileSync(resolve(dir, 'llms.txt'), `# Skill Icons
+
+> Sen UI's Skill Icons is a free library of ${iconCount} SVG icons for programming languages, frameworks, cloud services, and developer tools. Use them in websites, apps, docs, portfolios, and GitHub READMEs.
+
+Every icon has a permanent URL, so it can be embedded without a package or an API key:
+
+- Default, usually dark: \`${site}/icons/{slug}.svg\`
+- Light, when listed: \`${site}/icons/{slug}-light.svg\`
+- Brand color, when listed: \`${site}/icons/{slug}-color.svg\`
+
+Example: \`<img src="${site}/icons/react.svg" width="48" height="48" alt="React" />\`
+
+Use only the files listed below, because other names return a 404. The library is free. Logos belong to their owners, and some have their own license terms.
+
+## Pages
+
+- [Home](${site}/): how to use the icons and common questions
+- [Icon gallery](${site}/icons/): search and copy icon URLs
+- [Icon credits](https://github.com/geryenkohawsen/sen-ui-skill-icons/blob/main/docs/attribution/README.md): sources, licenses, and trademarks
+- [Source code](https://github.com/geryenkohawsen/sen-ui-skill-icons): request or contribute an icon
+
+${sections.join('\n\n')}
+`)
+      },
+    },
   ],
 })
