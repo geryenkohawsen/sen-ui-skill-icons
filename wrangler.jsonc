@@ -3,7 +3,7 @@
   // Must match the Worker that serves skill.sen-ui.com. Another name would create a new Worker and move the domain to it.
   "name": "sen-ui-skill-icons",
   "compatibility_date": "2026-11-19",
-  "workers_dev": true,
+  "workers_dev": false,
   "routes": [{ "pattern": "skill.sen-ui.com", "custom_domain": true }],
   "assets": {
     "directory": "./dist"
