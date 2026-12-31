@@ -96,6 +96,7 @@ const catalog: Record<string, readonly Omit<Icon, 'category'>[]> = {
     { slug: "nuxtjs", name: "Nuxt", hasLight: true, hasColor: true, aliases: ["nuxt"] },
     { slug: "odoo", name: "Odoo", hasLight: true, hasColor: true },
     { slug: "p5js", name: "p5.js", hasColor: true, defaultIsColor: true },
+    { slug: "phoenix", name: "Phoenix", hasLight: true, hasColor: true, aliases: ["phoenix framework", "liveview"] },
     { slug: "pinia", name: "Pinia", hasLight: true },
     { slug: "prisma", name: "Prisma", hasColor: true },
     { slug: "pug", name: "Pug", hasLight: true },
