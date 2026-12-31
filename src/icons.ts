@@ -244,6 +244,7 @@ const catalog: Record<string, readonly Omit<Icon, 'category'>[]> = {
     { slug: "rider", name: "Rider", hasLight: true },
     { slug: "rollupjs", name: "Rollup", hasLight: true, aliases: ["rollup"] },
     { slug: "rustrover", name: "RustRover", hasLight: true, aliases: ["rust rover"] },
+    { slug: "sap", name: "SAP", hasLight: true, hasColor: true, aliases: ["sap erp", "s/4hana"] },
     { slug: "selenium", name: "Selenium", hasLight: true, hasColor: true },
     { slug: "sentry", name: "Sentry", hasLight: true, hasColor: true },
     { slug: "sourcetree", name: "Sourcetree", hasLight: true, hasColor: true, aliases: ["source tree"] },
