@@ -138,6 +138,11 @@ const catalog: Record<string, readonly Omit<Icon, 'category'>[]> = {
     { slug: "wordpress", name: "WordPress", hasLight: true, hasColor: true },
     { slug: "yew", name: "Yew", hasLight: true },
     { slug: "joomla", name: "Joomla", hasLight: true, hasColor: true },
+    { slug: "expo", name: "Expo", hasLight: true },
+    { slug: "gsap", name: "GSAP", hasLight: true, hasColor: true, aliases: ["greensock"] },
+    { slug: "reactnative", name: "React Native", hasLight: true, hasColor: true },
+    { slug: "socketio", name: "Socket.IO", hasLight: true, aliases: ["socket io"] },
+    { slug: "springboot", name: "Spring Boot", hasLight: true, hasColor: true },
   ],
   "Cloud and infrastructure": [
     { slug: "ansible", name: "Ansible" },
@@ -200,6 +205,9 @@ const catalog: Record<string, readonly Omit<Icon, 'category'>[]> = {
     { slug: "langchain", name: "LangChain", hasLight: true, hasColor: true },
     { slug: "langgraph", name: "LangGraph", hasLight: true, hasColor: true },
     { slug: "qdrant", name: "Qdrant", hasLight: true, hasColor: true },
+    { slug: "matplotlib", name: "Matplotlib", hasLight: true, hasColor: true },
+    { slug: "neo4j", name: "Neo4j", hasLight: true, hasColor: true },
+    { slug: "streamlit", name: "Streamlit", hasLight: true, hasColor: true },
   ],
   "Developer tools": [
     { slug: "androidstudio", name: "Android Studio", hasLight: true },
@@ -350,6 +358,10 @@ const catalog: Record<string, readonly Omit<Icon, 'category'>[]> = {
     { slug: "obsidian", name: "Obsidian", hasLight: true },
     { slug: "stackoverflow", name: "Stack Overflow", hasLight: true },
     { slug: "twitter", name: "Twitter", hasLight: true, hasColor: true },
+    { slug: "medium", name: "Medium", hasLight: true },
+    { slug: "telegram", name: "Telegram", hasLight: true, hasColor: true },
+    { slug: "x", name: "X", hasLight: true, aliases: ["x twitter"] },
+    { slug: "youtube", name: "YouTube", hasLight: true, hasColor: true },
   ],
 }
 
