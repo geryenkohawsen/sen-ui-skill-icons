@@ -108,6 +108,7 @@ Third-party logos and trademarks belong to their respective owners. Check each b
 - **V** (`v`, `v-light`): [V language logo](https://github.com/vlang/v-logo) by Don Alfons Nisnoni, adapted as badges. See the [MIT notice below](#v-logo-license).
 - **Vue.js** (`vuejs`): [Vue.js artwork](https://github.com/vuejs/art) adapted as a badge. The artwork is published under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) with additional conditions described by the project.
 - **Wails** (`wails`, `wails-light`, `wails-color`): Adapted from the supplied Wails SVG, whose geometry matches the [Simple Icons Wails path](https://github.com/simple-icons/simple-icons/blob/develop/icons/wails.svg). The dark and brand-color badges use a white mark.
+- **Wolfram Language** (`wolfram`, `wolfram-light`, `wolfram-color`): Badge adaptations of the Wolfram spikey from supplied `wolfram.svg`. The brand-color badge uses a white mark on red. Wolfram and Wolfram Language are trademarks of Wolfram. See the [Wolfram trademarks page](https://legal.wolfram.com/other/trademarks/).
 - **Yarn** (`yarn`, `yarn-light`): [Yarn project kitten artwork](https://github.com/yarnpkg/assets), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adapted as badge variants.
 - **Zig** (`zig`, `zig-light`, `zig-color`): [Zig Project logomark](https://github.com/ziglang/logo), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), adapted as badge variants.
 

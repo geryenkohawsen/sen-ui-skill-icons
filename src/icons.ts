@@ -51,6 +51,7 @@ const catalog: Record<string, readonly Omit<Icon, 'category'>[]> = {
     { slug: "v", name: "V", hasLight: true, aliases: ["vlang"] },
     { slug: "vala", name: "Vala", hasColor: true, defaultIsColor: true },
     { slug: "verilog", name: "Verilog", hasColor: true, defaultIsColor: true },
+    { slug: "wolfram", name: "Wolfram Language", hasLight: true, hasColor: true, aliases: ["wolfram", "mathematica"] },
     { slug: "zig", name: "Zig", hasLight: true, hasColor: true },
   ],
   "Web and app development": [
