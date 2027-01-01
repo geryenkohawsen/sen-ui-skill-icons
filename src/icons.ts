@@ -257,6 +257,7 @@ const catalog: Record<string, readonly Omit<Icon, 'category'>[]> = {
     { slug: "uipath", name: "UiPath", hasLight: true, hasColor: true },
     { slug: "visualstudio", name: "Visual Studio", hasLight: true, aliases: ["vs"] },
     { slug: "vim", name: "Vim", hasLight: true },
+    { slug: "uv", name: "uv", hasLight: true, hasColor: true, aliases: ["astral"] },
     { slug: "vite", name: "Vite", hasLight: true },
     { slug: "vitest", name: "Vitest", hasLight: true },
     { slug: "vscode", name: "Visual Studio Code", hasLight: true },
