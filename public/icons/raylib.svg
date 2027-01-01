@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<rect width="256" height="256" rx="60" fill="#242938"/>
+<g transform="translate(38 38) scale(0.17578125)"><svg xmlns="http://www.w3.org/2000/svg" overflow="hidden" viewBox="0 0 512 512" width="1024" height="1024"><path fill="#FFFFFF" d="M0 0h512v32h-512zM0 480h512v32h-512zM0 32h32v448h-32zM480 32h32v448h-32zM348 362h10v60h-10zM378 362h10v10h-10zM378 382h10v50h-10zM398 362h10v20h-10zM398 392h10v30h-10zM168 382h50v10h-50zM228 382h50v10h-50zM228 402h50v10h-50zM228 422h50v10h-50zM288 382h10v40h-10zM328 382h10v40h-10zM328 432h10v10h-10zM398 382h50v10h-50zM398 422h50v10h-50zM168 392h10v40h-10zM268 392h10v10h-10zM268 412h10v10h-10zM438 392h10v30h-10zM228 412h10v10h-10zM288 422h50v10h-50zM288 442h50v10h-50zM348 422h20v10h-20z"></path></svg></g>
+</svg>
