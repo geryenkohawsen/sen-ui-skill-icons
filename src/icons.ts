@@ -118,6 +118,7 @@ const catalog: Record<string, readonly Omit<Icon, 'category'>[]> = {
     { slug: "slint", name: "Slint", hasLight: true, hasColor: true, aliases: ["slint ui"] },
     { slug: "solidjs", name: "SolidJS", hasLight: true },
     { slug: "spring", name: "Spring", hasLight: true },
+    { slug: "struts", name: "Apache Struts", hasLight: true, hasColor: true, aliases: ["struts", "struts 2"] },
     { slug: "styledcomponents", name: "styled-components", hasColor: true, defaultIsColor: true },
     { slug: "svelte", name: "Svelte", hasColor: true },
     { slug: "svg", name: "SVG", hasLight: true },
