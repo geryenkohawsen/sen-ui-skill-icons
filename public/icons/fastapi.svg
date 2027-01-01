@@ -1,5 +1,4 @@
-<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
 <rect width="256" height="256" rx="60" fill="#242938"/>
-<path d="M127.5 41C79.743 41 41 79.743 41 127.5C41 175.257 79.743 214 127.5 214C175.257 214 214 175.257 214 127.5C214 79.743 175.257 41 127.5 41Z" fill="#049789"/>
-<path d="M122.993 196.839V142.581H92.8306L136.167 58.1615V112.419H165.203L122.993 196.839Z" fill="white"/>
+<g transform="translate(36.93280632411067 37.199604743083) scale(0.17786561264822134)"><svg xmlns="http://www.w3.org/2000/svg" overflow="hidden" viewBox="0.5 0.5 5.35 5.35" width="1024" height="1024"><ellipse cx="3.175" cy="3.1662" rx="2.6405" ry="2.632" fill="#009688"></ellipse><path fill="#fff" d="M 2.9925822 1.7259928 L 4.6539795 1.7259928 L 2.9858643 2.8985311 L 4.1263631 2.8985311 L 1.6960205 4.6064372 L 2.9925822 1.7259928 z"></path></svg></g>
 </svg>
