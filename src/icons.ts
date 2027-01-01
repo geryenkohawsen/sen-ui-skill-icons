@@ -293,6 +293,7 @@ const catalog: Record<string, readonly Omit<Icon, 'category'>[]> = {
     { slug: "lovable", name: "Lovable", hasLight: true },
     { slug: "markdown", name: "Markdown", hasLight: true, aliases: ["md"] },
     { slug: "maven", name: "Maven", hasLight: true },
+    { slug: "mongoosejs", name: "Mongoose", hasLight: true, hasColor: true, aliases: ["mongoose odm", "mongoose mongodb"] },
     { slug: "mongoose", name: "Mongoose Web Server", hasLight: true, hasColor: true },
     { slug: "n8n", name: "n8n", hasLight: true, hasColor: true, aliases: ["nodemation", "workflow automation"] },
     { slug: "neovim", name: "Neovim", hasLight: true },
