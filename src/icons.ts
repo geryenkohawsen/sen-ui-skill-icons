@@ -53,6 +53,7 @@ const catalog: Record<string, readonly Omit<Icon, 'category'>[]> = {
     { slug: "verilog", name: "Verilog", hasColor: true, defaultIsColor: true },
     { slug: "wolfram", name: "Wolfram Language", hasLight: true, hasColor: true, aliases: ["wolfram", "mathematica"] },
     { slug: "zig", name: "Zig", hasLight: true, hasColor: true },
+    { slug: "vbscript", name: "VBScript", hasLight: true, hasColor: true, aliases: ["vbs", "visual basic script"] },
   ],
   "Web and app development": [
     { slug: "actix", name: "Actix", hasLight: true },
@@ -136,6 +137,7 @@ const catalog: Record<string, readonly Omit<Icon, 'category'>[]> = {
     { slug: "windicss", name: "Windi CSS", hasLight: true, hasColor: true, aliases: ["windi"] },
     { slug: "wordpress", name: "WordPress", hasLight: true, hasColor: true },
     { slug: "yew", name: "Yew", hasLight: true },
+    { slug: "joomla", name: "Joomla", hasLight: true, hasColor: true },
   ],
   "Cloud and infrastructure": [
     { slug: "ansible", name: "Ansible" },
@@ -194,6 +196,10 @@ const catalog: Record<string, readonly Omit<Icon, 'category'>[]> = {
     { slug: "sqlite", name: "SQLite", hasColor: true, defaultIsColor: true },
     { slug: "supabase", name: "Supabase", hasLight: true },
     { slug: "tensorflow", name: "TensorFlow", hasLight: true },
+    { slug: "crewai", name: "CrewAI", hasLight: true, hasColor: true, aliases: ["crew ai"] },
+    { slug: "langchain", name: "LangChain", hasLight: true, hasColor: true },
+    { slug: "langgraph", name: "LangGraph", hasLight: true, hasColor: true },
+    { slug: "qdrant", name: "Qdrant", hasLight: true, hasColor: true },
   ],
   "Developer tools": [
     { slug: "androidstudio", name: "Android Studio", hasLight: true },
@@ -272,6 +278,10 @@ const catalog: Record<string, readonly Omit<Icon, 'category'>[]> = {
     { slug: "webstorm", name: "WebStorm", hasLight: true },
     { slug: "yarn", name: "Yarn", hasLight: true },
     { slug: "zed", name: "Zed", hasLight: true, hasColor: true, aliases: ["zed editor"] },
+    { slug: "cargo", name: "Cargo", hasLight: true, aliases: ["rust cargo"] },
+    { slug: "codefloe", name: "CodeFloe", hasLight: true },
+    { slug: "k6", name: "k6", hasLight: true, hasColor: true, aliases: ["grafana k6"] },
+    { slug: "opencode", name: "opencode", hasLight: true },
   ],
   "Operating systems and hardware": [
     { slug: "apple", name: "Apple", hasLight: true },
@@ -291,6 +301,7 @@ const catalog: Record<string, readonly Omit<Icon, 'category'>[]> = {
     { slug: "ros", name: "Robot Operating System", hasLight: true },
     { slug: "ubuntu", name: "Ubuntu", hasLight: true },
     { slug: "windows", name: "Windows", hasLight: true, hasColor: true },
+    { slug: "opensuse", name: "openSUSE", hasLight: true, hasColor: true, aliases: ["suse"] },
   ],
   "Design and media": [
     { slug: "ableton", name: "Ableton Live", hasLight: true },
@@ -309,6 +320,7 @@ const catalog: Record<string, readonly Omit<Icon, 'category'>[]> = {
     { slug: "sketchup", name: "SketchUp", hasLight: true },
     { slug: "spotify", name: "Spotify", hasLight: true },
     { slug: "xd", name: "Adobe XD", hasColor: true, defaultIsColor: true },
+    { slug: "dreamweaver", name: "Adobe Dreamweaver", hasColor: true, defaultIsColor: true, aliases: ["dw"] },
   ],
   "Games": [
     { slug: "bevy", name: "Bevy", hasLight: true },
