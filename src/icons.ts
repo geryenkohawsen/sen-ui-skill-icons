@@ -369,7 +369,7 @@ const catalog: Record<string, readonly Omit<Icon, 'category'>[]> = {
     { slug: "apple", name: "Apple", hasLight: true },
     { slug: "arch", name: "Arch Linux", hasLight: true, hasColor: true },
     { slug: "arduino", name: "Arduino", hasColor: true, defaultIsColor: true },
-    { slug: "bsd", name: "BSD", hasLight: true },
+    { slug: "bsd", name: "BSD", hasLight: true, hasColor: true },
     { slug: "debian", name: "Debian", hasLight: true, hasColor: true },
     { slug: "esp32", name: "ESP32", hasLight: true, hasColor: true, aliases: ["espressif"] },
     { slug: "fedora", name: "Fedora", hasLight: true, hasColor: true, aliases: ["fedora linux"] },
