@@ -5,11 +5,11 @@
 <rect x="100" y="41" width="55" height="55" fill="#F9AD00"/>
 <rect x="160" y="41" width="55" height="55" fill="#F9AD00"/>
 <rect x="160" y="101" width="55" height="55" fill="#F9AD00"/>
-<rect x="160" y="161" width="55" height="55" fill="#4E4E4E"/>
-<rect x="100" y="161" width="55" height="55" fill="#4E4E4E"/>
-<rect x="40" y="161" width="55" height="55" fill="#4E4E4E"/>
+<rect x="160" y="161" width="55" height="55" fill="#fff"/>
+<rect x="100" y="161" width="55" height="55" fill="#fff"/>
+<rect x="40" y="161" width="55" height="55" fill="#fff"/>
 <rect x="40" y="101" width="55" height="55" fill="#242938"/>
-<rect x="100" y="101" width="55" height="55" fill="#4E4E4E"/>
+<rect x="100" y="101" width="55" height="55" fill="#fff"/>
 </g>
 <defs>
 <clipPath id="clip0_33_608">
